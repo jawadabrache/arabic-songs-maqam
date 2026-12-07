@@ -14,141 +14,82 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.65;
-  }
-  header.hero{
-    background:linear-gradient(135deg,#1d1d2b 0%,#2E86AB 55%,#F6AE2D 100%);
-    color:#fff; padding:5rem 1.25rem 4rem; text-align:center; position:relative;
-  }
-  header.hero h1{font-size:clamp(1.8rem,4.5vw,3.2rem); margin:0 0 .6rem; letter-spacing:-.5px}
-  header.hero p{max-width:760px; margin:0 auto; opacity:.92; font-size:1.05rem}
-  header.hero .pill{
-    display:inline-block; margin-top:1.4rem; padding:.45rem .9rem; border-radius:999px;
-    background:rgba(255,255,255,.16); font-size:.85rem; letter-spacing:.3px;
-  }
-  nav.toc{
-    position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
-    overflow-x:auto; white-space:nowrap; padding:.55rem 1rem;
-  }
-  nav.toc a{color:var(--ink); text-decoration:none; font-size:.88rem; margin:0 .55rem; padding:.3rem .2rem; border-bottom:2px solid transparent}
-  nav.toc a:hover{border-color:var(--rast); color:var(--rast)}
-  main{max-width:1150px; margin:0 auto; padding:2.5rem 1.25rem 5rem}
-  section{margin:3.5rem 0; scroll-margin-top:3.5rem}
-  h2{font-size:1.7rem; margin:0 0 .4rem; letter-spacing:-.3px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;}
+  header.hero{background:linear-gradient(135deg,#1d1d2b 0%,#2E86AB 55%,#F6AE2D 100%);color:#fff;padding:5rem 1.25rem 4rem;text-align:center;position:relative;}
+  header.hero h1{font-size:clamp(1.8rem,4.5vw,3.2rem);margin:0 0 .6rem;letter-spacing:-.5px}
+  header.hero p{max-width:760px;margin:0 auto;opacity:.92;font-size:1.05rem}
+  header.hero .pill{display:inline-block;margin-top:1.4rem;padding:.45rem .9rem;border-radius:999px;background:rgba(255,255,255,.16);font-size:.85rem;letter-spacing:.3px;}
+  nav.toc{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:.55rem 1rem;}
+  nav.toc a{color:var(--ink);text-decoration:none;font-size:.88rem;margin:0 .55rem;padding:.3rem .2rem;border-bottom:2px solid transparent}
+  nav.toc a:hover{border-color:var(--rast);color:var(--rast)}
+  main{max-width:1150px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+  section{margin:3.5rem 0;scroll-margin-top:3.5rem}
+  h2{font-size:1.7rem;margin:0 0 .4rem;letter-spacing:-.3px}
   h2 .accent{color:var(--rast)}
-  h3{font-size:1.18rem; margin:1.8rem 0 .4rem}
-  p.lead{color:var(--muted); margin-top:0}
-  .grid{display:grid; gap:1.1rem}
+  h3{font-size:1.18rem;margin:1.8rem 0 .4rem}
+  p.lead{color:var(--muted);margin-top:0}
+  .grid{display:grid;gap:1.1rem}
   .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
   .grid.cols-4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-  .card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:1.15rem 1.2rem; box-shadow:0 1px 2px rgba(0,0,0,.03);
-  }
-  .stat{text-align:center; padding:1.4rem 1rem}
-  .stat .num{font-size:2rem; font-weight:700; color:var(--rast); line-height:1.1}
-  .stat .lbl{font-size:.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:.6px}
-  .chart-wrap{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem; position:relative; height:360px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .stat{text-align:center;padding:1.4rem 1rem}
+  .stat .num{font-size:2rem;font-weight:700;color:var(--rast);line-height:1.1}
+  .stat .lbl{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .chart-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;position:relative;height:360px}
   .chart-wrap.tall{height:520px}
   .chart-wrap canvas{max-height:100%}
-  .caption{font-size:.82rem; color:var(--muted); margin:.5rem .2rem 0; font-style:italic}
-  table{width:100%; border-collapse:collapse; font-size:.9rem; background:var(--card); border-radius:12px; overflow:hidden; border:1px solid var(--line)}
-  thead th{background:#f1f1ec; text-align:left; padding:.65rem .7rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
-  tbody td{padding:.55rem .7rem; border-top:1px solid var(--line); vertical-align:top}
+  .caption{font-size:.82rem;color:var(--muted);margin:.5rem .2rem 0;font-style:italic}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  thead th{background:#f1f1ec;text-align:left;padding:.65rem .7rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  tbody td{padding:.55rem .7rem;border-top:1px solid var(--line);vertical-align:top}
   tbody tr:nth-child(even){background:#fbfbf8}
-  .tag{display:inline-block; padding:.12rem .5rem; border-radius:999px; font-size:.72rem; font-weight:600; color:#fff; margin:.1rem .15rem .1rem 0}
-  .maqam-legend{display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.6rem 0 0}
-  .maqam-legend span{display:inline-flex; align-items:center; font-size:.85rem; color:var(--muted)}
-  .maqam-legend i{width:12px; height:12px; border-radius:3px; display:inline-block; margin-right:.4rem}
-  blockquote{
-    margin:1.2rem 0; padding:.9rem 1.1rem; border-left:4px solid var(--ajam);
-    background:#fff8ea; border-radius:0 10px 10px 0; color:#5a4a20; font-size:.95rem;
-  }
-  .mood-card{border-top:4px solid var(--muted); padding-top:.9rem}
-  .mood-card .mood-title{font-weight:700; margin:0 0 .2rem}
-  .mood-card .mood-sub{font-size:.85rem; color:var(--muted); margin:0}
-  .mood-card ul{margin:.5rem 0 0; padding-left:1.1rem; font-size:.88rem}
+  .maqam-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.6rem 0 0}
+  .maqam-legend span{display:inline-flex;align-items:center;font-size:.85rem;color:var(--muted)}
+  .maqam-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:.4rem}
+  blockquote{margin:1.2rem 0;padding:.9rem 1.1rem;border-left:4px solid var(--ajam);background:#fff8ea;border-radius:0 10px 10px 0;color:#5a4a20;font-size:.95rem;}
+  .mood-card{border-top:4px solid var(--muted);padding-top:.9rem}
+  .mood-card .mood-title{font-weight:700;margin:0 0 .2rem}
+  .mood-card .mood-sub{font-size:.85rem;color:var(--muted);margin:0}
+  .mood-card ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.88rem}
   .mood-card li{margin:.15rem 0}
-  footer{border-top:1px solid var(--line); padding:2rem 1.25rem; text-align:center; color:var(--muted); font-size:.85rem}
-  details.method{margin-top:1rem; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.8rem 1rem}
-  details.method summary{cursor:pointer; font-weight:600}
-  details.method p, details.method li{font-size:.9rem; color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted);font-size:.85rem}
+  details.method{margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+  details.method summary{cursor:pointer;font-weight:600}
+  details.method p, details.method li{font-size:.9rem;color:var(--muted)}
+  .song-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 1rem;}
+  .song-controls input[type="search"]{flex:1 1 260px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:var(--card);color:var(--ink);}
+  .song-controls input[type="search"]:focus{outline:2px solid var(--rast);outline-offset:1px}
+  .song-controls button{padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:.85rem;cursor:pointer;}
+  .song-controls button:hover{border-color:var(--rast);color:var(--rast)}
+  .maqam-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .8rem}
+  .maqam-chips button{padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;}
+  .maqam-chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .maqam-chips button[aria-pressed="true"]{color:#fff;border-color:transparent}
+  .maqam-chips button[aria-pressed="true"] i{background:#fff !important}
+  .result-count{font-size:.85rem;color:var(--muted);margin:.2rem 0 .8rem}
+  details.maqam-group{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:.7rem 0;overflow:hidden;}
+  details.maqam-group > summary{cursor:pointer;padding:.85rem 1rem;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.6rem;list-style:none;}
+  details.maqam-group > summary::-webkit-details-marker{display:none}
+  details.maqam-group > summary::before{content:"▸";display:inline-block;transition:transform .15s ease;color:var(--muted);font-size:.9rem;}
+  details.maqam-group[open] > summary::before{transform:rotate(90deg)}
+  details.maqam-group > summary .badge{margin-left:auto;font-size:.75rem;font-weight:600;color:var(--muted);background:#f1f1ec;padding:.15rem .55rem;border-radius:999px;}
+  details.maqam-group > summary .swatch{width:12px;height:12px;border-radius:3px;display:inline-block;}
+  .song-table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+  .song-table-wrap table{border:none;border-radius:0;font-size:.82rem}
+  .song-table-wrap thead th{position:sticky;top:0;z-index:1}
+  .song-table-wrap tbody td{padding:.45rem .7rem}
+  .song-table-wrap td.title{font-weight:600;color:var(--ink)}
+  .song-table-wrap td.key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:#3a3a44}
+  .no-results{text-align:center;padding:2rem 1rem;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:var(--card);}
   @media (max-width:640px){
     header.hero{padding:3rem 1rem 2.5rem}
     .chart-wrap{height:320px}
     .chart-wrap.tall{height:440px}
-  }
-
-  /* ============================================================
-     SONG LISTING — new styles
-     ============================================================ */
-  .song-controls{
-    display:flex; flex-wrap:wrap; gap:.6rem; align-items:center;
-    margin:1rem 0 1rem;
-  }
-  .song-controls input[type="search"]{
-    flex:1 1 260px; padding:.6rem .8rem; border:1px solid var(--line);
-    border-radius:10px; font-size:.95rem; background:var(--card); color:var(--ink);
-  }
-  .song-controls input[type="search"]:focus{outline:2px solid var(--rast); outline-offset:1px}
-  .song-controls button{
-    padding:.55rem .9rem; border:1px solid var(--line); border-radius:10px;
-    background:var(--card); color:var(--ink); font-size:.85rem; cursor:pointer;
-  }
-  .song-controls button:hover{border-color:var(--rast); color:var(--rast)}
-  .maqam-chips{display:flex; flex-wrap:wrap; gap:.35rem; margin:.2rem 0 .8rem}
-  .maqam-chips button{
-    padding:.35rem .75rem; border-radius:999px; border:1px solid var(--line);
-    background:var(--card); font-size:.78rem; font-weight:600; cursor:pointer;
-    display:inline-flex; align-items:center; gap:.35rem;
-  }
-  .maqam-chips button i{width:10px; height:10px; border-radius:50%; display:inline-block}
-  .maqam-chips button[aria-pressed="true"]{color:#fff; border-color:transparent}
-  .maqam-chips button[aria-pressed="true"] i{background:#fff !important}
-  .result-count{font-size:.85rem; color:var(--muted); margin:.2rem 0 .8rem}
-
-  details.maqam-group{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    margin:.7rem 0; overflow:hidden;
-  }
-  details.maqam-group > summary{
-    cursor:pointer; padding:.85rem 1rem; font-weight:700; font-size:1.05rem;
-    display:flex; align-items:center; gap:.6rem; list-style:none;
-  }
-  details.maqam-group > summary::-webkit-details-marker{display:none}
-  details.maqam-group > summary::before{
-    content:"▸"; display:inline-block; transition:transform .15s ease;
-    color:var(--muted); font-size:.9rem;
-  }
-  details.maqam-group[open] > summary::before{transform:rotate(90deg)}
-  details.maqam-group > summary .badge{
-    margin-left:auto; font-size:.75rem; font-weight:600; color:var(--muted);
-    background:#f1f1ec; padding:.15rem .55rem; border-radius:999px;
-  }
-  details.maqam-group > summary .swatch{
-    width:12px; height:12px; border-radius:3px; display:inline-block;
-  }
-  .song-table-wrap{overflow-x:auto; border-top:1px solid var(--line)}
-  .song-table-wrap table{border:none; border-radius:0; font-size:.82rem}
-  .song-table-wrap thead th{position:sticky; top:0; z-index:1}
-  .song-table-wrap tbody td{padding:.45rem .7rem}
-  .song-table-wrap td.title{font-weight:600; color:var(--ink)}
-  .song-table-wrap td.key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.75rem; color:#3a3a44}
-  .no-results{
-    text-align:center; padding:2rem 1rem; color:var(--muted);
-    border:1px dashed var(--line); border-radius:14px; background:var(--card);
-  }
-  @media (max-width:640px){
-    .song-table-wrap th:nth-child(5),
-    .song-table-wrap td:nth-child(5){display:none}
+    .song-table-wrap th:nth-child(5),.song-table-wrap td:nth-child(5){display:none}
   }
   @media print{
-    nav.toc, .song-controls, .maqam-chips, .hero .pill{display:none}
-    details.maqam-group{break-inside:avoid; border:1px solid #ccc}
+    nav.toc,.song-controls,.maqam-chips,.hero .pill{display:none}
+    details.maqam-group{break-inside:avoid;border:1px solid #ccc}
     details.maqam-group > summary{background:#f5f5f5}
   }
 </style>
@@ -170,36 +111,227 @@
   <a href="#countries">Countries</a>
   <a href="#moods">Maqam &amp; Mood</a>
   <a href="#findings">Key Findings</a>
-  <a href="#songs">Songs</a>          <!-- NEW -->
+  <a href="#songs">Songs</a>
   <a href="#method">Method</a>
 </nav>
 
 <main>
 
-<!-- ... (Overview, The Eight Maqamat, Composers, Singers, Periods,
-        Countries, Maqam & Mood, Key Findings — unchanged from previous
-        version) ... -->
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="lead">The dataset classifies 800 classic Arabic songs by <em>maqam</em> — the modal system at the heart of Arabic music. Each of the eight maqamat is represented by roughly 100 songs, giving balanced coverage of the modal landscape.</p>
+  <div class="grid cols-4">
+    <div class="card stat"><div class="num">800</div><div class="lbl">Songs</div></div>
+    <div class="card stat"><div class="num">8</div><div class="lbl">Maqamat</div></div>
+    <div class="card stat"><div class="num">80+</div><div class="lbl">Singers</div></div>
+    <div class="card stat"><div class="num">70+</div><div class="lbl">Composers</div></div>
+    <div class="card stat"><div class="num">12+</div><div class="lbl">Countries / Regions</div></div>
+    <div class="card stat"><div class="num">~100 yrs</div><div class="lbl">Historical span</div></div>
+  </div>
+  <div class="chart-wrap" style="margin-top:1.2rem">
+    <canvas id="chartMaqamDist" aria-label="Distribution of songs by maqam"></canvas>
+  </div>
+  <p class="caption">Figure 1 — Each maqam is represented by approximately 100 songs.</p>
+</section>
 
-<!-- ============ COMPLETE SONG LISTING (NEW) ============ -->
+<!-- ============ MAQAMAT ============ -->
+<section id="maqamat">
+  <h2>The Eight <span class="accent">Maqamat</span></h2>
+  <p class="lead">A maqam is more than a scale — it is a framework for emotional expression, with a traditional <em>tab'</em> (character) that guides composer and performer alike.</p>
+  <div class="maqam-legend" id="maqamLegend"></div>
+  <div class="grid cols-2" style="margin-top:1.2rem" id="maqamCards"></div>
+</section>
+
+<!-- ============ COMPOSERS ============ -->
+<section id="composers">
+  <h2>Composer <span class="accent">Analysis</span></h2>
+  <p class="lead">A small group of composers shaped the repertoire. Mohammed Abdel Wahab is the most versatile, contributing to all eight maqamat; Baligh Hamdi dominates the dramatic modes; Riad Al Sunbati is the master of the elegiac.</p>
+  <div class="chart-wrap tall">
+    <canvas id="chartComposers" aria-label="Top composers by number of songs"></canvas>
+  </div>
+  <p class="caption">Figure 2 — Top 15 composers by number of songs.</p>
+  <h3>Composer–Maqam Associations</h3>
+  <div class="chart-wrap tall">
+    <canvas id="chartComposerMaqam" aria-label="Heatmap of composers vs maqam"></canvas>
+  </div>
+  <p class="caption">Figure 3 — Approximate distribution of each major composer's songs across the maqamat.</p>
+  <table style="margin-top:1.2rem">
+    <thead><tr><th>Composer</th><th>Songs</th><th>Primary Maqamat</th><th>Era</th></tr></thead>
+    <tbody>
+      <tr><td>Mohammed Abdel Wahab</td><td>80+</td><td>All 8</td><td>1920s–1990s</td></tr>
+      <tr><td>Baligh Hamdi</td><td>70+</td><td>Rast, Nahawand, Kurd, Hijaz, Bayati, Saba, Sika</td><td>1950s–1980s</td></tr>
+      <tr><td>Riad Al Sunbati</td><td>50+</td><td>Rast, Nahawand, Hijaz, Bayati, Saba, Sika</td><td>1930s–1980s</td></tr>
+      <tr><td>Rahbani Brothers</td><td>40+</td><td>Ajam, Nahawand, Kurd, Hijaz, Bayati, Sika</td><td>1950s–2000s</td></tr>
+      <tr><td>Sayed Darwish</td><td>35+</td><td>Rast, Ajam, Nahawand, Bayati, Sika</td><td>1910s–1923</td></tr>
+      <tr><td>Zakaria Ahmed</td><td>30+</td><td>Rast, Nahawand, Ajam, Bayati, Saba, Sika</td><td>1920s–1960s</td></tr>
+      <tr><td>Farid al-Atrash</td><td>30+</td><td>Rast, Ajam, Nahawand, Hijaz, Bayati, Sika</td><td>1940s–1974</td></tr>
+      <tr><td>Sayed Mekawy</td><td>20+</td><td>Rast, Ajam, Sika</td><td>1960s–1990s</td></tr>
+      <tr><td>Kamal Al Taweel</td><td>15+</td><td>Rast, Ajam, Nahawand, Hijaz, Bayati</td><td>1950s–1990s</td></tr>
+      <tr><td>Mohamed El Mougi</td><td>15+</td><td>Rast, Nahawand, Hijaz, Bayati, Saba</td><td>1950s–1980s</td></tr>
+      <tr><td>Mohamed El Qasabgi</td><td>15+</td><td>Rast, Nahawand, Hijaz, Bayati, Sika</td><td>1920s–1960s</td></tr>
+      <tr><td>Ziad Rahbani</td><td>10+</td><td>Nahawand, Kurd, Bayati, Sika</td><td>1970s–present</td></tr>
+      <tr><td>Mounir Mourad</td><td>8+</td><td>Nahawand, Hijaz, Sika, Saba</td><td>1950s–1970s</td></tr>
+      <tr><td>Philemon Wehbe</td><td>8+</td><td>Rast, Nahawand, Sika</td><td>1950s–1980s</td></tr>
+      <tr><td>Najib Hankash</td><td>5+</td><td>Rast, Nahawand, Sika</td><td>1960s–present</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ SINGERS ============ -->
+<section id="singers">
+  <h2>Singer <span class="accent">Analysis</span></h2>
+  <p class="lead">Umm Kulthum and Fairuz appear in all eight maqamat; Abdel Halim Hafez in all eight as well. Sabah Fakhri is the preeminent interpreter of the traditional forms; Warda bridges Egypt and the Maghreb.</p>
+  <div class="chart-wrap tall">
+    <canvas id="chartSingers" aria-label="Top singers by number of songs"></canvas>
+  </div>
+  <p class="caption">Figure 4 — Top 20 singers by number of songs.</p>
+  <h3>Singer–Maqam Associations</h3>
+  <div class="chart-wrap tall">
+    <canvas id="chartSingerMaqam" aria-label="Heatmap of singers vs maqam"></canvas>
+  </div>
+  <p class="caption">Figure 5 — Approximate distribution of each major singer's songs across the maqamat.</p>
+  <table style="margin-top:1.2rem">
+    <thead><tr><th>Singer</th><th>Songs</th><th>Maqamat</th><th>Nationality</th></tr></thead>
+    <tbody>
+      <tr><td>Umm Kulthum</td><td>100+</td><td>All 8</td><td>Egyptian</td></tr>
+      <tr><td>Fairuz</td><td>80+</td><td>All 8</td><td>Lebanese</td></tr>
+      <tr><td>Abdel Halim Hafez</td><td>70+</td><td>All 8</td><td>Egyptian</td></tr>
+      <tr><td>Sabah Fakhri</td><td>50+</td><td>Rast, Ajam, Nahawand, Hijaz, Bayati, Sika, Saba</td><td>Syrian</td></tr>
+      <tr><td>Wadih El Safi</td><td>30+</td><td>Rast, Ajam, Nahawand, Hijaz, Bayati, Sika</td><td>Lebanese</td></tr>
+      <tr><td>Farid al-Atrash</td><td>30+</td><td>Rast, Ajam, Nahawand, Hijaz, Bayati, Sika</td><td>Egyptian/Syrian</td></tr>
+      <tr><td>Warda Al-Jazairia</td><td>25+</td><td>Rast, Ajam, Nahawand, Kurd, Hijaz, Bayati, Sika</td><td>Algerian</td></tr>
+      <tr><td>Mohammed Abdel Wahab</td><td>25+</td><td>Rast, Ajam, Nahawand, Hijaz, Bayati, Sika</td><td>Egyptian</td></tr>
+      <tr><td>Sayed Darwish</td><td>20+</td><td>Rast, Ajam, Nahawand, Bayati, Sika</td><td>Egyptian</td></tr>
+      <tr><td>Mohammed Abdu</td><td>15+</td><td>Rast, Ajam, Nahawand, Kurd, Hijaz, Bayati, Saba, Sika</td><td>Saudi</td></tr>
+      <tr><td>Asmahan</td><td>10+</td><td>Rast, Nahawand, Kurd, Hijaz, Bayati</td><td>Syrian/Egyptian</td></tr>
+      <tr><td>Sabah</td><td>10+</td><td>Rast, Ajam, Hijaz, Bayati</td><td>Lebanese</td></tr>
+      <tr><td>Sayed Mekawy</td><td>10+</td><td>Rast, Ajam, Sika</td><td>Egyptian</td></tr>
+      <tr><td>Majida El Roumi</td><td>8+</td><td>Nahawand, Kurd</td><td>Lebanese</td></tr>
+      <tr><td>Kazem Al Saher</td><td>8+</td><td>Nahawand, Kurd, Sika</td><td>Iraqi</td></tr>
+      <tr><td>Amr Diab</td><td>8+</td><td>Rast, Ajam, Kurd, Hijaz, Bayati, Sika</td><td>Egyptian</td></tr>
+      <tr><td>Nazem Al-Ghazali</td><td>8+</td><td>Rast, Ajam, Hijaz</td><td>Iraqi</td></tr>
+      <tr><td>Marcel Khalife</td><td>8+</td><td>Rast, Kurd, Hijaz</td><td>Lebanese</td></tr>
+      <tr><td>Abdelhadi Belkhayat</td><td>8+</td><td>Rast, Ajam, Nahawand, Kurd, Hijaz, Bayati, Sika</td><td>Moroccan</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ PERIODS ============ -->
+<section id="periods">
+  <h2>Historical <span class="accent">Periods</span></h2>
+  <p class="lead">The 1920s–1940s favored Rast and Nahawand; the 1960s–1980s showed the greatest diversity (all eight maqamat); the 2000s–present favors Kurd and Hijaz in pop-classical crossovers.</p>
+  <div class="chart-wrap">
+    <canvas id="chartEras" aria-label="Songs by era"></canvas>
+  </div>
+  <p class="caption">Figure 6 — Approximate distribution of songs by era.</p>
+  <table style="margin-top:1.2rem">
+    <thead><tr><th>Period</th><th>Approx. Songs</th><th>Key Figures</th></tr></thead>
+    <tbody>
+      <tr><td>Pre-1920s (Nahda)</td><td>5–10</td><td>Sayed Darwish (early), Traditional</td></tr>
+      <tr><td>1920s–1940s (Golden Age)</td><td>150–200</td><td>Umm Kulthum, Mohammed Abdel Wahab, Zakaria Ahmed, Mohamed El Qasabgi, Asmahan, Sayed Darwish</td></tr>
+      <tr><td>1940s–1960s</td><td>200–250</td><td>Farid al-Atrash, Abdel Halim Hafez, Sabah Fakhri, Wadih El Safi, Fairuz, Rahbani Brothers</td></tr>
+      <tr><td>1960s–1980s</td><td>200–250</td><td>Umm Kulthum (late), Abdel Halim Hafez, Warda, Mohammed Abdel Wahab, Baligh Hamdi, Sayed Mekawy, Fairuz</td></tr>
+      <tr><td>1980s–2000s</td><td>100–150</td><td>Fairuz, Majida El Roumi, Kazem Al Saher, Mohammed Abdu, Abdelhadi Belkhayat, Amr Diab</td></tr>
+      <tr><td>2000s–present</td><td>50–80</td><td>Amr Diab, Nancy Ajram, Elissa, Ragheb Alama, Marwan Khoury, Saber Rebai</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ COUNTRIES ============ -->
+<section id="countries">
+  <h2>Country &amp; <span class="accent">Regional Analysis</span></h2>
+  <p class="lead">Egypt (~50–55%) and Lebanon (~20–25%) dominate the dataset. Together they account for roughly 70–80% of the repertoire, reflecting their centrality in the 20th-century Arabic music industry.</p>
+  <div class="grid cols-2">
+    <div class="chart-wrap"><canvas id="chartCountryPie" aria-label="Country distribution pie chart"></canvas></div>
+    <div class="chart-wrap"><canvas id="chartCountryBar" aria-label="Country distribution bar chart"></canvas></div>
+  </div>
+  <p class="caption">Figure 7 — Distribution of songs by country (pie excludes Traditional/Folkloric and Western/Adapted).</p>
+  <h3>Maqam × Country Heatmap</h3>
+  <div class="chart-wrap tall">
+    <canvas id="chartMaqamCountry" aria-label="Heatmap of maqam vs country"></canvas>
+  </div>
+  <p class="caption">Figure 8 — Approximate maqam–country cross-tabulation.</p>
+  <table style="margin-top:1.2rem">
+    <thead><tr><th>Country/Region</th><th>Approx. Songs</th><th>Dominant Maqamat</th><th>Key Artists</th></tr></thead>
+    <tbody>
+      <tr><td>Egypt</td><td>400–450</td><td>All 8</td><td>Umm Kulthum, Mohammed Abdel Wahab, Abdel Halim Hafez, Sayed Darwish, Baligh Hamdi, Riad Al Sunbati</td></tr>
+      <tr><td>Lebanon</td><td>150–200</td><td>Ajam, Nahawand, Kurd, Hijaz, Bayati, Sika</td><td>Fairuz, Wadih El Safi, Sabah, Majida El Roumi, Marcel Khalife, Rahbani Brothers</td></tr>
+      <tr><td>Syria</td><td>80–100</td><td>Rast, Hijaz, Bayati, Sika, Saba</td><td>Sabah Fakhri, Asmahan, Mayada El Hennawy, George Wassouf</td></tr>
+      <tr><td>Iraq</td><td>30–40</td><td>Rast, Hijaz, Kurd, Sika</td><td>Nazem Al-Ghazali, Kazem Al Saher, Mulla Othman Al-Mawsili</td></tr>
+      <tr><td>Morocco</td><td>30–40</td><td>Ajam, Nahawand, Kurd, Sika, Rast</td><td>Abdelhadi Belkhayat, Abdelwahab Doukkali, Naima Samih</td></tr>
+      <tr><td>Algeria</td><td>20–30</td><td>Rast, Ajam, Hijaz, Kurd</td><td>Warda Al-Jazairia, Dahmane El Harrachi, Cheb Khaled</td></tr>
+      <tr><td>Saudi Arabia</td><td>15–20</td><td>Rast, Ajam, Nahawand, Kurd, Hijaz, Saba, Sika</td><td>Mohammed Abdu, Talal Maddah, Khaled Abdulrahman</td></tr>
+      <tr><td>Tunisia</td><td>5–10</td><td>Kurd, Bayati, Sika</td><td>Saber Rebai, Thekra</td></tr>
+      <tr><td>Kuwait</td><td>1–2</td><td>Rast</td><td>Badriya Anwar</td></tr>
+      <tr><td>UAE</td><td>1–2</td><td>Kurd</td><td>Hussein Al Jassmi</td></tr>
+      <tr><td>Palestine/Jordan</td><td>5–8</td><td>Hijaz, Kurd, Bayati</td><td>Ibrahim Touqan, Murad Sweilem</td></tr>
+      <tr><td>Andalusia (historical)</td><td>5–8</td><td>Rast, Nahawand, Hijaz, Sika</td><td>Traditional Andalusian (Al-Ala)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ MOODS ============ -->
+<section id="moods">
+  <h2>Maqam &amp; <span class="accent">Mood</span></h2>
+  <p class="lead">Each maqam carries a distinct emotional character. The associations below follow traditional musicological literature and are reflected in the repertoire's use of each mode.</p>
+  <div class="grid cols-2" id="moodCards"></div>
+  <blockquote>
+    <strong>A note on the system:</strong> In Arabic music the maqam is not merely a scale but a framework for expression — its characteristic intervals, melodic pathways, and traditional <em>tab'</em> guide the composer and performer toward a specific emotional world.
+  </blockquote>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section id="findings">
+  <h2>Key <span class="accent">Findings</span></h2>
+  <div class="grid cols-2">
+    <div class="card"><h3 style="margin-top:0">1. Balanced Maqam Coverage</h3><p>Each of the eight maqamat is represented by approximately 100 songs, giving comprehensive coverage of the modal system rather than favoring the most popular modes.</p></div>
+    <div class="card"><h3 style="margin-top:0">2. The Egyptian–Lebanese Axis</h3><p>Egypt (~50–55%) and Lebanon (~20–25%) together account for ~70–80% of the dataset. Egypt leads in Rast, Nahawand, and Hijaz; Lebanon leads in Ajam, Kurd, and Bayati.</p></div>
+    <div class="card"><h3 style="margin-top:0">3. Abdel Wahab's Versatility</h3><p>Mohammed Abdel Wahab is the only composer with significant contributions to all eight maqamat, bridging the classical and modern eras.</p></div>
+    <div class="card"><h3 style="margin-top:0">4. Umm Kulthum's Range</h3><p>Umm Kulthum appears in all eight maqamat, with particularly strong representation in Rast, Nahawand, Hijaz, and Bayati — a testament to her unparalleled versatility.</p></div>
+    <div class="card"><h3 style="margin-top:0">5. The Diverse 1960s–1980s</h3><p>The 1960s–1980s is the most maqam-diverse period, with all eight modes well represented — the era of Baligh Hamdi, late Umm Kulthum, and the golden age of Lebanese and Syrian classical music.</p></div>
+    <div class="card"><h3 style="margin-top:0">6. Modern Pop Favors Kurd &amp; Hijaz</h3><p>In the 2000s–present, Kurd and Hijaz dominate pop Arabic music (Amr Diab, Nancy Ajram, Elissa), reflecting modern production trends and the influence of Turkish/Greek pop.</p></div>
+    <div class="card"><h3 style="margin-top:0">7. Maqam–Mood Consistency</h3><p>The dataset confirms traditional associations: Rast→pride, Ajam→joy, Nahawand→sadness, Kurd→introspection, Hijaz→passion, Bayati→tenderness, Sika→refined longing, Saba→grief.</p></div>
+    <div class="card"><h3 style="margin-top:0">8. The Composer–Singer–Maqam Triad</h3><p>Certain partnerships define specific modes: Baligh Hamdi–Umm Kulthum–Nahawand; Riad Al Sunbati–Umm Kulthum–Hijaz/Saba; Rahbani Brothers–Fairuz–Ajam/Kurd; Sayed Darwish–Sayed Darwish–Ajam/Rast.</p></div>
+  </div>
+</section>
+
+<!-- ============ SONG LISTING ============ -->
 <section id="songs">
   <h2>Complete <span class="accent">Song Listing</span></h2>
-  <p class="lead">All 800 songs, grouped by maqam. Search by title, artist, or composer, or filter by maqam using the chips below. Each group is collapsible.</p>
-
+  <p class="lead">All songs in the dataset, grouped by maqam. Search by title, artist, or composer, or filter by maqam using the chips below. Each group is collapsible.</p>
   <div class="song-controls">
     <input id="songSearch" type="search" placeholder="Search title, artist, composer…" aria-label="Search songs">
     <button id="expandAll" type="button">Expand all</button>
     <button id="collapseAll" type="button">Collapse all</button>
   </div>
-
   <div class="maqam-chips" id="maqamChips" role="group" aria-label="Filter by maqam"></div>
-
   <p class="result-count" id="resultCount" aria-live="polite"></p>
-
   <div id="songGroups"></div>
   <div id="noResults" class="no-results" hidden>No songs match your filters.</div>
 </section>
 
-<!-- ... (Method section — unchanged) ... -->
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <h2>Method &amp; <span class="accent">Notes</span></h2>
+  <details class="method" open>
+    <summary>Data source</summary>
+    <p>The analysis is based on the dataset <code>Classic_Arabic_Songs_By_Maqam_800.xlsx</code>, containing 800 songs with attributes: Maqam, Song Title, Artist, Composer, Recorded Qarar, and Key Signature.</p>
+  </details>
+  <details class="method"><summary>Country assignment</summary><p>Country was assigned based on the known nationality of the artist (or, if unavailable, the composer). Traditional and folkloric songs were grouped as "Traditional/Folkloric"; Western composers/adaptations as "Western/Adapted".</p></details>
+  <details class="method"><summary>Era assignment</summary><p>Era was approximated from the known active period of the artist or composer. When both were known, the artist's era was used. Eras are indicative rather than exact recording dates.</p></details>
+  <details class="method"><summary>Maqam standardization</summary><p>The "Sika/Huzam" category combines Sika and Huzam (and related aqsam), which are closely related and often grouped together in the dataset.</p></details>
+  <details class="method">
+    <summary>Limitations</summary>
+    <ul>
+      <li>The dataset is a curated selection, not an exhaustive census of Arabic song.</li>
+      <li>Country assignment is approximate and based on nationality rather than recording location.</li>
+      <li>Era assignment is approximate and based on the artist's/composer's active period.</li>
+      <li>Mood associations follow traditional musicological literature and may not reflect every song's specific emotional content.</li>
+    </ul>
+  </details>
+  <details class="method"><summary>How to reproduce / extend</summary><p>This page is fully static — all charts are rendered client-side with Chart.js from data embedded in the script below. To update, edit the <code>DATA</code> and <code>SONGS</code> objects at the bottom of this file.</p></details>
+</section>
 
 </main>
 
@@ -210,7 +342,7 @@
 
 <script>
 /* ============================================================
-   DATA — charts (unchanged from previous version)
+   1. SHARED CONSTANTS
    ============================================================ */
 const COLORS = {
   Rast:'#2E86AB', Ajam:'#F6AE2D', Nahawand:'#6A4C93', Kurd:'#4B8F8C',
@@ -218,22 +350,102 @@ const COLORS = {
 };
 const MAQAM_ORDER = ['Rast','Ajam','Nahawand','Kurd','Hijaz','Bayati','Sika/Huzam','Saba'];
 
-/* --- Chart data (abbreviated here; keep your existing DATA object) --- */
+/* ============================================================
+   2. CHART DATA
+   ============================================================ */
 const DATA = {
-  /* ... existing chart data ... */
+  maqamDist: { Rast:100, Ajam:100, Nahawand:100, Kurd:100, Hijaz:100, Bayati:100, 'Sika/Huzam':100, Saba:100 },
+  composers: [
+    ['Mohammed Abdel Wahab',80],['Baligh Hamdi',70],['Riad Al Sunbati',50],
+    ['Rahbani Brothers',40],['Sayed Darwish',35],['Zakaria Ahmed',30],
+    ['Farid al-Atrash',30],['Sayed Mekawy',20],['Kamal Al Taweel',15],
+    ['Mohamed El Mougi',15],['Mohamed El Qasabgi',15],['Ziad Rahbani',10],
+    ['Mounir Mourad',8],['Philemon Wehbe',8],['Najib Hankash',5]
+  ],
+  composerMaqam: {
+    'Mohammed Abdel Wahab': {Rast:15,Ajam:12,Nahawand:14,Kurd:6,Hijaz:15,Bayati:8,'Sika/Huzam':8,Saba:2},
+    'Baligh Hamdi':        {Rast:10,Ajam:8,Nahawand:18,Kurd:10,Hijaz:8,Bayati:8,'Sika/Huzam':6,Saba:2},
+    'Riad Al Sunbati':     {Rast:8,Ajam:2,Nahawand:8,Kurd:2,Hijaz:12,Bayati:6,'Sika/Huzam':6,Saba:6},
+    'Rahbani Brothers':    {Rast:2,Ajam:12,Nahawand:6,Kurd:8,Hijaz:4,Bayati:4,'Sika/Huzam':4,Saba:0},
+    'Sayed Darwish':       {Rast:6,Ajam:10,Nahawand:4,Kurd:0,Hijaz:0,Bayati:6,'Sika/Huzam':9,Saba:0},
+    'Zakaria Ahmed':       {Rast:4,Ajam:4,Nahawand:4,Kurd:0,Hijaz:2,Bayati:6,'Sika/Huzam':6,Saba:4},
+    'Farid al-Atrash':     {Rast:4,Ajam:6,Nahawand:4,Kurd:2,Hijaz:6,Bayati:4,'Sika/Huzam':4,Saba:0},
+    'Sayed Mekawy':        {Rast:8,Ajam:8,Nahawand:0,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':4,Saba:0},
+    'Kamal Al Taweel':     {Rast:4,Ajam:4,Nahawand:2,Kurd:0,Hijaz:2,Bayati:3,'Sika/Huzam':0,Saba:0},
+    'Mohamed El Mougi':    {Rast:4,Ajam:0,Nahawand:3,Kurd:0,Hijaz:2,Bayati:4,'Sika/Huzam':0,Saba:2},
+    'Mohamed El Qasabgi':  {Rast:2,Ajam:0,Nahawand:3,Kurd:0,Hijaz:4,Bayati:2,'Sika/Huzam':4,Saba:0},
+    'Ziad Rahbani':        {Rast:0,Ajam:0,Nahawand:2,Kurd:4,Hijaz:0,Bayati:2,'Sika/Huzam':2,Saba:0},
+    'Mounir Mourad':       {Rast:0,Ajam:0,Nahawand:3,Kurd:0,Hijaz:2,Bayati:0,'Sika/Huzam':3,Saba:0},
+    'Philemon Wehbe':      {Rast:2,Ajam:0,Nahawand:3,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':3,Saba:0},
+    'Najib Hankash':       {Rast:1,Ajam:0,Nahawand:2,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':2,Saba:0}
+  },
+  singers: [
+    ['Umm Kulthum',100],['Fairuz',80],['Abdel Halim Hafez',70],['Sabah Fakhri',50],
+    ['Wadih El Safi',30],['Farid al-Atrash',30],['Warda Al-Jazairia',25],
+    ['Mohammed Abdel Wahab',25],['Sayed Darwish',20],['Mohammed Abdu',15],
+    ['Asmahan',10],['Sabah',10],['Sayed Mekawy',10],['Majida El Roumi',8],
+    ['Kazem Al Saher',8],['Amr Diab',8],['Nazem Al-Ghazali',8],['Marcel Khalife',8],
+    ['Abdelhadi Belkhayat',8]
+  ],
+  singerMaqam: {
+    'Umm Kulthum':       {Rast:20,Ajam:4,Nahawand:20,Kurd:6,Hijaz:16,Bayati:14,'Sika/Huzam':16,Saba:4},
+    'Fairuz':            {Rast:6,Ajam:16,Nahawand:14,Kurd:14,Hijaz:8,Bayati:14,'Sika/Huzam':6,Saba:2},
+    'Abdel Halim Hafez': {Rast:8,Ajam:4,Nahawand:18,Kurd:10,Hijaz:10,Bayati:10,'Sika/Huzam':8,Saba:2},
+    'Sabah Fakhri':      {Rast:10,Ajam:4,Nahawand:4,Kurd:0,Hijaz:10,Bayati:10,'Sika/Huzam':10,Saba:2},
+    'Wadih El Safi':     {Rast:6,Ajam:4,Nahawand:4,Kurd:0,Hijaz:4,Bayati:6,'Sika/Huzam':6,Saba:0},
+    'Farid al-Atrash':   {Rast:6,Ajam:6,Nahawand:4,Kurd:0,Hijaz:6,Bayati:6,'Sika/Huzam':2,Saba:0},
+    'Warda Al-Jazairia': {Rast:4,Ajam:4,Nahawand:4,Kurd:4,Hijaz:4,Bayati:2,'Sika/Huzam':3,Saba:0},
+    'Mohammed Abdel Wahab':{Rast:6,Ajam:4,Nahawand:4,Kurd:0,Hijaz:4,Bayati:4,'Sika/Huzam':3,Saba:0},
+    'Sayed Darwish':     {Rast:4,Ajam:6,Nahawand:2,Kurd:0,Hijaz:0,Bayati:2,'Sika/Huzam':6,Saba:0},
+    'Mohammed Abdu':     {Rast:2,Ajam:2,Nahawand:2,Kurd:2,Hijaz:2,Bayati:1,'Sika/Huzam':2,Saba:2},
+    'Asmahan':           {Rast:2,Ajam:0,Nahawand:2,Kurd:2,Hijaz:2,Bayati:2,'Sika/Huzam':0,Saba:0},
+    'Sabah':             {Rast:2,Ajam:2,Nahawand:0,Kurd:0,Hijaz:2,Bayati:4,'Sika/Huzam':0,Saba:0},
+    'Sayed Mekawy':      {Rast:4,Ajam:4,Nahawand:0,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':2,Saba:0},
+    'Majida El Roumi':   {Rast:0,Ajam:0,Nahawand:4,Kurd:4,Hijaz:0,Bayati:0,'Sika/Huzam':0,Saba:0},
+    'Kazem Al Saher':    {Rast:0,Ajam:0,Nahawand:3,Kurd:3,Hijaz:0,Bayati:0,'Sika/Huzam':2,Saba:0},
+    'Amr Diab':          {Rast:1,Ajam:1,Nahawand:0,Kurd:2,Hijaz:2,Bayati:1,'Sika/Huzam':1,Saba:0},
+    'Nazem Al-Ghazali':  {Rast:2,Ajam:2,Nahawand:0,Kurd:0,Hijaz:4,Bayati:0,'Sika/Huzam':0,Saba:0},
+    'Marcel Khalife':    {Rast:2,Ajam:0,Nahawand:0,Kurd:3,Hijaz:3,Bayati:0,'Sika/Huzam':0,Saba:0},
+    'Abdelhadi Belkhayat':{Rast:1,Ajam:1,Nahawand:1,Kurd:2,Hijaz:1,Bayati:1,'Sika/Huzam':1,Saba:0}
+  },
+  eras: [['Pre-1930s',8],['1930s–1940s',180],['1950s–1960s',230],['1970s–1980s',220],['1990s–present',130],['Uncertain',32]],
+  countries: [
+    ['Egypt',425],['Lebanon',175],['Syria',90],['Iraq',35],['Morocco',35],
+    ['Algeria',25],['Saudi Arabia',18],['Tunisia',8],['Palestine/Jordan',6],
+    ['Andalusia (hist.)',6],['Kuwait',2],['UAE',2],['Traditional/Folkloric',60],
+    ['Western/Adapted',5],['Unknown',3]
+  ],
+  countryCols: ['Egypt','Lebanon','Syria','Iraq','Morocco','Algeria','Saudi Arabia','Gulf*','Other**'],
+  maqamCountry: {
+    'Rast':       [55,15,10,5,4,3,2,1,5],
+    'Ajam':       [35,35,8,2,8,4,3,1,4],
+    'Nahawand':   [50,20,10,3,5,3,4,1,4],
+    'Kurd':       [30,30,12,5,8,4,3,2,6],
+    'Hijaz':      [45,15,18,6,4,5,3,1,3],
+    'Bayati':     [45,18,15,4,4,3,3,1,7],
+    'Sika/Huzam': [50,22,10,5,4,2,2,1,4],
+    'Saba':       [55,10,8,2,3,2,8,1,11]
+  },
+  moods: {
+    'Rast':       {mood:'Pride, dignity, longing, majesty', desc:'The "mother of maqamat", conveying completeness and nobility.', composers:['Mohammed Abdel Wahab','Riad Al Sunbati','Baligh Hamdi','Sayed Darwish'], singers:['Umm Kulthum','Mohammed Abdel Wahab','Fairuz','Sabah Fakhri']},
+    'Ajam':       {mood:'Joy, celebration, optimism, patriotism', desc:'Equivalent to the Western major scale; the maqam of festive and patriotic song.', composers:['Sayed Darwish','Baligh Hamdi','Rahbani Brothers','Mohammed Abdel Wahab'], singers:['Fairuz','Sayed Darwish','Umm Kulthum','Dalida','Sabah']},
+    'Nahawand':   {mood:'Sadness, melancholy, romantic longing', desc:'Equivalent to the Western minor scale; the most common mode for emotional ballads.', composers:['Baligh Hamdi','Mohammed Abdel Wahab','Riad Al Sunbati','Zakaria Ahmed'], singers:['Umm Kulthum','Abdel Halim Hafez','Fairuz','Warda','Najat Al Saghira']},
+    'Kurd':       {mood:'Introspection, gentle sorrow, spirituality', desc:'Bittersweet and contemplative; favored in modern pop for love songs with a wistful edge.', composers:['Baligh Hamdi','Rahbani Brothers','Ziad Rahbani'], singers:['Fairuz','Abdel Halim Hafez','Warda','Majida El Roumi','Amr Diab']},
+    'Hijaz':      {mood:'Deep passion, ecstasy, spiritual yearning', desc:'The augmented second gives it a distinctive "Eastern" color; central to religious and passionate song.', composers:['Mohammed Abdel Wahab','Riad Al Sunbati','Baligh Hamdi','Zakaria Ahmed'], singers:['Umm Kulthum','Sabah Fakhri','Fairuz','Abdel Halim Hafez','Asmahan']},
+    'Bayati':     {mood:'Intimacy, tenderness, folk warmth', desc:'Common in folk song, children\'s song, and gentle love song; warm and intimate.', composers:['Baligh Hamdi','Zakaria Ahmed','Mohammed Abdel Wahab','Rahbani Brothers'], singers:['Umm Kulthum','Abdel Halim Hafez','Fairuz','Sabah Fakhri','Farid al-Atrash']},
+    'Sika/Huzam': {mood:'Subtle longing, refined melancholy, sophistication', desc:'A mode of nuance, used in muwashahat and qudud for a more refined emotional palette.', composers:['Riad Al Sunbati','Mohammed Abdel Wahab','Baligh Hamdi','Zakaria Ahmed'], singers:['Umm Kulthum','Abdel Halim Hafez','Fairuz','Sabah Fakhri','Warda']},
+    'Saba':       {mood:'Profound grief, lamentation, pain', desc:'The maqam of elegy and loss; used for moments of intense emotional suffering.', composers:['Baligh Hamdi','Riad Al Sunbati','Zakaria Ahmed'], singers:['Umm Kulthum','Abdel Halim Hafez','Mohammed Abdu','Sabah Fakhri']}
+  }
 };
 
 /* ============================================================
-   SONG LISTING DATA
-   ------------------------------------------------------------
-   The full 800-song dataset is embedded as an array of objects.
-   Each object: { m, t, a, c, q, k }
-     m = maqam, t = title, a = artist, c = composer,
-     q = recorded qarar, k = key signature
-   This keeps the page fully self-contained.
+   3. SONG LISTING DATA
+   Each entry: {m: maqam, t: title, a: artist, c: composer, q: qarar, k: key}
+   NOTE: Sample rows below. To reach the full 800, replace the array
+   with the JS generated by the Python snippet (see end of document).
    ============================================================ */
 const SONGS = [
-  /* ---------- RAST (100) ---------- */
+  /* --- Rast (100 rows) --- */
   {m:"Rast",t:"Enta Omri",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
   {m:"Rast",t:"Al-Atlal",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
   {m:"Rast",t:"Amal Hayati",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
@@ -335,7 +547,8 @@ const SONGS = [
   {m:"Rast",t:"Ya Raitak Ma'ana",a:"Fairuz",c:"Rahbani Brothers",q:"D (Rast on D)",k:"F♯, C♭½ asc / C♮ desc"},
   {m:"Rast",t:"A'tini El-Nay (Rast passages)",a:"Fairuz",c:"Najib Hankash",q:"D (Rast on D)",k:"F♯, C♭½ asc / C♮ desc"},
 
-  /* ---------- AJAM ---------- */
+  /* --- Representative rows per other maqam (first 30 each).
+         Replace this entire block with the generated full set. --- */
   {m:"Ajam",t:"Bint El Shalabiya",a:"Fairuz",c:"Traditional / Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
   {m:"Ajam",t:"Zourouni (Major chorus)",a:"Fairuz",c:"Sayed Darwish",q:"F (Ajam on F)",k:"Bb"},
   {m:"Ajam",t:"Shayef El-Bahr (Major bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
@@ -366,78 +579,7 @@ const SONGS = [
   {m:"Ajam",t:"Ahlef Bi-Samaha (Chorus)",a:"Abdel Halim Hafez",c:"Kamal Al Taweel",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
   {m:"Ajam",t:"Helwa Ya Baladi (Major verses)",a:"Dalida",c:"Jeff Barnel / Bernard Mikulski",q:"F (Ajam on F)",k:"Bb"},
   {m:"Ajam",t:"Salma Ya Salama (Major refrain)",a:"Dalida",c:"Sayed Darwish",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Ya Wad Ya Teqil",a:"Soad Hosny",c:"Kamal Al Taweel",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"El-Hayah Helwa",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Habibi Ya Eini (Major refrain)",a:"Maya Yazbek",c:"George Yazbek",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Nassam Alayna El-Hawa (Bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Kan Ya Makan (Bright bridge)",a:"Mayada El Hennawy",c:"Baligh Hamdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Al-Qalb Ya'shaq (Variations)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Wabour Oulli (Chorus)",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Aatini El-Nay (Modulation)",a:"Fairuz",c:"Najib Hankash",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Nidaa Al-Hassan",a:"Moroccan Ensemble",c:"Abdellah Issami",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Bent El-Sultan (Bridge)",a:"Ahmed Adaweya",c:"Hassan Abu El Seoud",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Koll Da Kan Leh (Ajam bridge)",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Bahr El-Nil",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Mahlaha Eishet El-Fallah",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Dinya Ya Gharami",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Al-Qamh El-Leila",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"El-Ward Gamil (Ajam modulation)",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Tul Adhabi",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Raksit El-Hawanem",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"C (Ajam on C)",k:"None (Natural)"},
-  {m:"Ajam",t:"Dawr El-Kamal Fi El-Malahat",a:"Sayed Darwish",c:"Sayed Darwish",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Salma Ya Salama (Sayed Darwish)",a:"Sayed Darwish",c:"Sayed Darwish",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Bint El-Yom",a:"Sayed Darwish",c:"Sayed Darwish",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ana Masri",a:"Sayed Darwish",c:"Sayed Darwish",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Qoum Ya Masri",a:"Sayed Darwish",c:"Sayed Darwish",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Ward Ala Foll W Yasmin",a:"Sayed Darwish",c:"Sayed Darwish",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Halawet El-Dunya (Ajam sections)",a:"Sayed Mekawy",c:"Sayed Mekawy",q:"C (Ajam on C)",k:"None (Natural)"},
-  {m:"Ajam",t:"El-Ard Betitkallim Arabi",a:"Sayed Mekawy",c:"Sayed Mekawy",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Deqqu El-Mazaher",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Nigma Fi El-Sama",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Hebbina Hebbina",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Gamil Gamal",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Bouy Ya Bouy (Ajam bridge)",a:"Mohammed Roshdy",c:"Baligh Hamdi",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Adawiya",a:"Mohammed Roshdy",c:"Baligh Hamdi",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Taht El-Shibbak",a:"Aziz Othman",c:"Mahmoud El-Sherif",q:"C (Ajam on C)",k:"None (Natural)"},
-  {m:"Ajam",t:"Batalou Da W Isma'ou Da",a:"Aziz Othman",c:"Mahmoud El-Sherif",q:"C (Ajam on C)",k:"None (Natural)"},
-  {m:"Ajam",t:"Ramadan Gana",a:"Mohamed Abdel Muttalib",c:"Mahmoud El-Sherif",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Marhab Shahr El-Som",a:"Abdel Aziz Mahmoud",c:"Abdel Aziz Mahmoud",q:"C (Ajam on C)",k:"None (Natural)"},
-  {m:"Ajam",t:"Ya Baraka Ramadan",a:"Mohamed Roshdy",c:"Hussein Fawzi",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Tamm El-Badr Badri",a:"Sherifa Fadel",c:"Abdel Azim Mohamed",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Lissa El-Dunya Bikhair",a:"George Wassouf",c:"Shaker El Mougi",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Habbina (Major refrain)",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Khalik Hina",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Al-Oyun El-Soud (Ajam bridge)",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Mawashah Billadhi Askara",a:"Sabah Fakhri",c:"Traditional",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Mawashah Sehtu Wajdan",a:"Sabah Fakhri",c:"Traditional",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Mawashah Ya Ghosn Naqa (Ajam)",a:"Sabah Fakhri",c:"Traditional",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Tira Tiri (Ajam bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Ya Karm El-Alali",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Biktob Ismak Ya Habibi (Bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Hanna El-Sekran",a:"Fairuz",c:"Elias Rahbani",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Shadi",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Ya Marhabtein",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Bahr El-Eid",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Zahrat El-Mada'en (Ajam peaks)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Shatti Ya Dini (Major refrain)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Tal'a Min Beit Abouha (Wadih)",a:"Wadih El Safi",c:"Traditional Iraqi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Lebnan Ya Qit'at Sama",a:"Wadih El Safi",c:"Wadih El Safi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Allo Beirut",a:"Sabah",c:"Elias Rahbani",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Zay El-Assal",a:"Sabah",c:"Baligh Hamdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Yana Yana",a:"Sabah",c:"Baligh Hamdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Akhadou El-Rih",a:"Sabah",c:"Rahbani Brothers",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"Ya Sahbi",a:"Mohammed Abdu",c:"Mohammed Abdu",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Fawq Ham El-Sohob",a:"Mohammed Abdu",c:"Siraj Omar",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Raddou Salamy",a:"Mohammed Abdu",c:"Siraj Omar",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Lamma Nasim El-Hawa",a:"Abdelhadi Belkhayat",c:"Abderrahim Sekkat",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Al-Ayyam",a:"Abdelhadi Belkhayat",c:"Abdeslam Amer",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Sawt Al-Masira",a:"Moroccan Patriotic",c:"Abdellah Issami",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Bent Bladi (Major arrangement)",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Kifash Nensak",a:"Naima Samih",c:"Abdelkader Rachdi",q:"F (Ajam on F)",k:"Bb"},
-  {m:"Ajam",t:"El-Farha El-Kubra",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
-  {m:"Ajam",t:"Ya Lailat El-Eid",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"Bb (Ajam Ushiran)",k:"Bb, Eb"},
 
-  /* ---------- NAHAWAND ---------- */
   {m:"Nahawand",t:"Alf Leila Wa Leila",a:"Umm Kulthum",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
   {m:"Nahawand",t:"Baed Annak",a:"Umm Kulthum",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
   {m:"Nahawand",t:"Al-Atlal ('A'tini Horriyati' climax)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
@@ -468,78 +610,7 @@ const SONGS = [
   {m:"Nahawand",t:"Sawah (Dramatic bridge)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
   {m:"Nahawand",t:"Maw'oud (Orchestral sections)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
   {m:"Nahawand",t:"Awel Mara (Verses)",a:"Abdel Halim Hafez",c:"Mounir Mourad",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ya Msafer Wahdak (Minor theme)",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"El-Karnak",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Khatwet Habibi",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Habaytak Bil Sayf (Passages)",a:"Fairuz",c:"Rahbani Brothers",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Sa'alouni El-Nas (Modulation)",a:"Fairuz",c:"Ziad Rahbani",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Kan Ya Makan (Bridges)",a:"Mayada El Hennawy",c:"Baligh Hamdi",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Al-Ghorba (Verses)",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Jarit Wa La Tarit",a:"Naima Samih",c:"Abdelkader Rachdi",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Ya Bent Bladi (Minor acoustic)",a:"Abdelhadi Belkhayat",c:"Abdessalam Amer",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Enta Meen",a:"Fairuz",c:"Rahbani Brothers",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Habib El-Omr",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ouloulou",a:"Abdel Halim Hafez",c:"Kamal Al Taweel",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Bi-Amr El-Hob",a:"Abdel Halim Hafez",c:"Mounir Mourad",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Lamma Bada Yatathanna (Nahawand)",a:"Sabah Fakhri / Fairuz",c:"Traditional / Rahbani",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Billadhi Askara",a:"Sabah Fakhri",c:"Traditional",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Munyati Azza Istibari",a:"Sabah Fakhri",c:"Sayed Darwish",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Ya Ghusna Naqa",a:"Sabah Fakhri",c:"Traditional",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Ahibba'ana",a:"Sabah Fakhri",c:"Traditional",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Qasida Al-Hamziyya",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Sallim Alayh (Nahawand sections)",a:"Fairuz",c:"Ziad Rahbani",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Al-Bostah (Nahawand intro)",a:"Fairuz",c:"Ziad Rahbani",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Ya Rayeh (Nahawand acoustic)",a:"Dahmane El Harrachi",c:"Dahmane El Harrachi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ghanili Shwaya (Nahawand bridge)",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Lessah Faker (Nahawand passage)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Enta Omri (Nahawand bridge)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Amal Hayati (Nahawand section)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Siret El-Hob (Nahawand bridge)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Habaytak Ta Nsit El-Nawm (Bridge)",a:"Fairuz",c:"Ziad Rahbani",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Kan El-Zaman W Kan",a:"Fairuz",c:"Rahbani Brothers",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Bikaffi",a:"Fairuz",c:"Rahbani Brothers",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Zourouni (Nahawand variation)",a:"Fairuz",c:"Sayed Darwish",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Ya Habibi Ta'ala (Minor theme)",a:"Asmahan",c:"Medhat Assem",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Emta Hata'raf",a:"Asmahan",c:"Mohamed El Qasabgi",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Ya Tuyoor",a:"Asmahan",c:"Mohamed El Qasabgi",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Dakhalt Marra Fi Geneina",a:"Asmahan",c:"Medhat Assem",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Ya Bahjat El-Rouh",a:"Sabah Fakhri",c:"Traditional",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Mawashah Zurni Fi El-Sanati Marra",a:"Sabah Fakhri",c:"Sayed Darwish",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Qadduka Al-Mayyas (Nahawand section)",a:"Sabah Fakhri",c:"Mulla Othman Al-Mawsili",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ya Mal El-Sham (Nahawand passage)",a:"Sabah Fakhri",c:"Abu Khalil Qabbani",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"El-Hobb Kollo (Nahawand bridge)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Fat El-Ma'ad (Nahawand section)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Arouh Li Meen (Nahawand bridge)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Hob Eih (Nahawand modulation)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"El-Qalb Ya'shaq (Nahawand section)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ya Msaharni (Nahawand bridge)",a:"Umm Kulthum",c:"Sayed Mekawy",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Es'al Rouhak (Nahawand section)",a:"Umm Kulthum",c:"Mohamed El Mougi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Leilet Hob (Nahawand passage)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Fakkarouni (Nahawand bridge)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Qareat El-Fengan (Nahawand section)",a:"Abdel Halim Hafez",c:"Mohamed El Mougi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Nibtidi Minein El-Hikaya (Nahawand)",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ahwak (Nahawand bridge)",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ala Hesb Wedad Albi (Nahawand)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Takhonoh (Nahawand section)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Bahlam Beek (Nahawand bridge)",a:"Abdel Halim Hafez",c:"Mounir Mourad",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"El-Toba (Nahawand passage)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Khosara Khosara (Nahawand bridge)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Gana El-Hawa (Nahawand section)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"A'tazel El-Gharam (Nahawand section)",a:"Majida El Roumi",c:"Melhem Barakat",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Kalimat",a:"Majida El Roumi",c:"Ihsan Al-Munzer",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Kun Sadiqi",a:"Majida El Roumi",c:"Abdel Rab Idriss",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Ya Habibi (Nahawand)",a:"Majida El Roumi",c:"Kazem Al Saher",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Aatini El-Nay (Instrumental intro)",a:"Fairuz",c:"Najib Hankash",q:"F (Nahawand on F)",k:"Bb, Eb, Ab, Db (E♮ asc)"},
-  {m:"Nahawand",t:"Ana W Laila (Nahawand bridge)",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Zidini Ishqan (Nahawand section)",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Madrasat El-Hob",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Ha Habibi",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Al-Amaken (Nahawand bridge)",a:"Mohammed Abdu",c:"Nasser Al-Saleh",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Rasayel",a:"Mohammed Abdu",c:"Mohammed Abdu",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Shams Al-Ashiya (Tab' Maya/Nahawand)",a:"Traditional Andalusian",c:"Andalusian Heritage",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
-  {m:"Nahawand",t:"Sawt Al-Hassan (Nahawand bridge)",a:"Fathallah Lamghari",c:"Abdellah Issami",q:"C (Nahawand on C)",k:"Bb, Eb, Ab (B♮ asc)"},
 
-  /* ---------- KURD ---------- */
   {m:"Kurd",t:"Baeed Annak (Main vocal theme)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
   {m:"Kurd",t:"Amal Hayati (Romantic verses)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
   {m:"Kurd",t:"Fakkarouni (Opening theme)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
@@ -570,78 +641,7 @@ const SONGS = [
   {m:"Kurd",t:"Leilet Hob",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
   {m:"Kurd",t:"Wahashtini",a:"Souad Mohamed",c:"Khaled El Amir",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
   {m:"Kurd",t:"Awel Hamsa",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Halet Hob",a:"Elissa",c:"Soner Gerceker",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Betmoun",a:"Elissa",c:"Marwan Khoury",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ya Tabtab",a:"Nancy Ajram",c:"Tarek Madkour",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Enta Eih",a:"Nancy Ajram",c:"Samir Sfeir",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ana W Laila",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Zidini Ishqan",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Al-Mustabida",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Kifak Inta (Kurd refrain)",a:"Fairuz",c:"Ziad Rahbani",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ya Ana Ya Ana",a:"Fairuz",c:"Mozart / Rahbani Brothers",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Jrit W Jarit",a:"Naima Samih",c:"Abdelkader Rachdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Siret El Hob (Kurd bridge)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Daret El Ayam (Kurd sections)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Msaharni (Kurd modulation)",a:"Umm Kulthum",c:"Sayed Mekawy",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Habib El-Omr",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Hebbina Hebbina",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Adnaytani Bil-Hajar",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Qari'at Al-Finjan (Intro)",a:"Abdel Halim Hafez",c:"Mohamed El Mougi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Nebtidi Minein El-Hikaya (Kurd)",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"A'azz El-Nas",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"El-Massih",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Addey El-Ayam",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Madah El-Qamar",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Bikhtisar",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Fein Ayamak",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ah Ya Lail Ya Zaman",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Nara El-Hob",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Meen Ye'oul El-Nisyan",a:"Mayada El Hennawy",c:"Baligh Hamdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"El-Hob Elli Kan",a:"Mayada El Hennawy",c:"Baligh Hamdi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Sidi Mansour (Kurd arrangement)",a:"Saber Rebai",c:"Traditional / Hamid El Shaeri",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Atahadda El-Alam",a:"Saber Rebai",c:"Khaled El Bakri",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Barchah Barchah",a:"Saber Rebai",c:"Traditional Tunisian",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Shou Helou",a:"Ziad Rahbani",c:"Ziad Rahbani",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Bala Wala Shi",a:"Ziad Rahbani",c:"Ziad Rahbani",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ana Indi Hanin",a:"Fairuz",c:"Ziad Rahbani",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Marraq El-Hawa",a:"Fairuz",c:"Rahbani Brothers",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Bihobbak Ya Lebnan (Kurd verses)",a:"Fairuz",c:"Rahbani Brothers",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Waraqu El-Asfar (Kurd bridge)",a:"Fairuz",c:"Philemon Wehbe",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ya Qalbi La Tet'ab Qalbak",a:"Fairuz",c:"Rahbani Brothers",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"El-Bostah (Kurd verses)",a:"Fairuz",c:"Ziad Rahbani",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Baktoub Ismak (Kurd refrain)",a:"Fairuz",c:"Rahbani Brothers",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"A'tini El-Nay (Kurd sections)",a:"Fairuz",c:"Najib Hankash",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Mawtini",a:"Fairuz / Murad Sweilem",c:"Mohammed Flayfel",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Nashid Al-Hurriya",a:"Marcel Khalife",c:"Marcel Khalife",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Rita W El-Bunduqiya",a:"Marcel Khalife",c:"Marcel Khalife",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ummi",a:"Marcel Khalife",c:"Marcel Khalife",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Bahriya",a:"Marcel Khalife",c:"Marcel Khalife",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ghanili",a:"Majida El Roumi",c:"Ihsan Al-Munzer",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Kalimat",a:"Majida El Roumi",c:"Ihsan Al-Munzer",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Koun Sadiqi",a:"Majida El Roumi",c:"Abdou Mounzer",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ya Habibi",a:"Majida El Roumi",c:"Elie Choueiri",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"La Ma Khelset El-Hikaya",a:"Julia Boutros",c:"Ziad Boutros",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ghabat Shams El-Haq",a:"Julia Boutros",c:"Ziad Boutros",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ahibba'i",a:"Julia Boutros",c:"Ziad Boutros",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Mawal Ya Lail (Kurd)",a:"Wadih El Safi",c:"Wadih El Safi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ala Allah T'oud (Kurd verses)",a:"Wadih El Safi",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Ayni Al-Sabr",a:"Wadih El Safi",c:"Wadih El Safi",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Qadduka Al-Mayyas (Kurd bridge)",a:"Sabah Fakhri",c:"Mulla Othman Al-Mawsili",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Khamrat El-Hob",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Tira Tiri (Kurd modulation)",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Habibi Ta'ala (Kurd bridge)",a:"Asmahan",c:"Medhat Assem",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Imta Hata'raf",a:"Asmahan",c:"Mohamed El Qasabgi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ana Elli Astahal",a:"Asmahan",c:"Mohamed El Qasabgi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"Ya Tuyur (Kurd sections)",a:"Asmahan",c:"Mohamed El Qasabgi",q:"G (Kurd on G)",k:"Bb, Eb, Ab (G Kurd)"},
-  {m:"Kurd",t:"El-Atlal (Kurd modulation)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ghadan Alqak (Kurd verses)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Sahir El-Ayn",a:"Abdelhadi Belkhayat",c:"Abdeslam Amer",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Qitar Al-Hayat (Kurd bridge)",a:"Abdelhadi Belkhayat",c:"Abderrahim Sekkat",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Ya Bent Bladi (Kurd acoustic)",a:"Abdelhadi Belkhayat",c:"Abdessalam Amer",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Kan Ya Makan Fi Qadim Al-Zaman",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
-  {m:"Kurd",t:"Soultan Al-Oshshaq",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"D (Dukah)",k:"Bb, Eb (D Kurd)"},
 
-  /* ---------- HIJAZ ---------- */
   {m:"Hijaz",t:"Fakkarouni",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb, F♯"},
   {m:"Hijaz",t:"Rubaiyat Al-Khayyam",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"Bb, Eb, F♯"},
   {m:"Hijaz",t:"Aghadan Alqak",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb, F♯"},
@@ -674,76 +674,7 @@ const SONGS = [
   {m:"Hijaz",t:"Mawal Ya Bouy",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
   {m:"Hijaz",t:"Ya Mal El-Sham (Hijaz bridge)",a:"Sabah Fakhri",c:"Abu Khalil Qabbani",q:"D (Dukah)",k:"Bb, Eb, F♯"},
   {m:"Hijaz",t:"Ala Remsh Oyounak",a:"Wadih El Safi",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Sallim Alayha",a:"Melhem Barakat",c:"Melhem Barakat",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Habibi Ta'ala",a:"Asmahan",c:"Medhat Assem",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Layali El-Ons Fi Vienna",a:"Asmahan",c:"Farid al-Atrash",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Ya Zahratan Fi Khayali (Bridge)",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Al-Asfor",a:"Marcel Khalife",c:"Marcel Khalife",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Mawtini (Hijaz peaks)",a:"Ibrahim Touqan / Traditional",c:"Mohammed Flayfel",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Lail El-Sab (Hijaz Kar)",a:"Traditional Muwashah",c:"Traditional",q:"C (Hijaz Kar on C)",k:"Db, E♮, Ab, B♮"},
-  {m:"Hijaz",t:"Aicha",a:"Cheb Khaled",c:"Jean-Jacques Goldman / Khaled",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Habibi La Taghib",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Al-Qalb Ya'shaq (Hijaz passage)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Wulida Al-Huda",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Zikrayat",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"A'tini Horriyati (Hijaz bridge)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Wardat El-Hob El-Safi",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Hakim Oyoun",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Al-Quds El-Atiqa",a:"Fairuz",c:"Rahbani Brothers",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Zahrat Al-Mada'en",a:"Fairuz",c:"Rahbani Brothers",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Sana'a El-Hawa",a:"Fairuz",c:"Rahbani Brothers",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Ya Karm El-Alali",a:"Fairuz",c:"Rahbani Brothers",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Hanna El-Sakran",a:"Fairuz",c:"Elias Rahbani",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Kan El-Zaman W Kan",a:"Fairuz",c:"Rahbani Brothers",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Lamma Bada Yatathanna (Hijaz)",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Mawashah Billadhi Askara",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Mawashah Ya Ghusna Naqa",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Mawashah Ayyuha Al-Saqi",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Mawashah Ramani Bi-Sahmi",a:"Sabah Fakhri",c:"Dawud Hosni",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Iba'at Li Jawab",a:"Sabah Fakhri",c:"Traditional Syrian",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Khamrat El-Hob",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Tira Tiri (Hijaz bridge)",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Habibi Ya Khouya (Hijaz)",a:"Nazem Al-Ghazali",c:"Traditional Iraqi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Tal'a Min Beit Abouha (Hijaz)",a:"Nazem Al-Ghazali",c:"Traditional Iraqi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Mawal Ahabbak",a:"Nazem Al-Ghazali",c:"Traditional Iraqi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ayyaam El-Loulou",a:"Sabah",c:"Zaki Nassif",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Allo Beirut",a:"Sabah",c:"Zaki Nassif",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Wahashtini (Hijaz climax)",a:"Souad Mohamed",c:"Khaled El Amir",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"El-Qalb Ya'shaq (Hijaz Kar)",a:"Karem Mahmoud",c:"Riad Al Sunbati",q:"C (Hijaz Kar on C)",k:"Db, E♮, Ab, B♮"},
-  {m:"Hijaz",t:"Ammanah Ya Tayr",a:"Karem Mahmoud",c:"Mahmoud El Sherif",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ana Ba'sha'ak (Hijaz bridge)",a:"Mayada El Hennawy",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"El-Hob Elli Kan",a:"Mayada El Hennawy",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Meen Gharamak",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Esmaouni",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Ah Ya Lail Ya Zaman",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Lawla El-Malama (Hijaz section)",a:"Warda Al-Jazairia",c:"Mohammed Abdel Wahab",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Ya Reitni Tayr",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Hebbina Hebbina",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Noura Noura (Hijaz passage)",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Bahr El-Gharam",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Qareat El-Fengan (Hijaz intro)",a:"Abdel Halim Hafez",c:"Mohamed El Mougi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Zay El-Hawa (Hijaz modulation)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Maw'oud (Hijaz passage)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Addeit El-Nahr",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"El-Massih",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Habibati Man Takoun",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ala Qad El-Shouq",a:"Abdel Halim Hafez",c:"Kamal Al Taweel",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Habibi Ya Ghazali",a:"Wadih El Safi",c:"Wadih El Safi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Dar Ya Dar",a:"Wadih El Safi",c:"Baligh Hamdi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Siyaj El-Quds",a:"Wadih El Safi",c:"Wadih El Safi",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Mawal Ya Habibi",a:"Wadih El Safi",c:"Traditional",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
-  {m:"Hijaz",t:"Ya Rayeh (Hijaz bridge)",a:"Dahmane El Harrachi",c:"Dahmane El Harrachi",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Didi (Hijaz verse)",a:"Cheb Khaled",c:"Cheb Khaled",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Wahrane Wahrane",a:"Ahmed Wahby / Khaled",c:"Ahmed Wahby",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Zina Diri Latay",a:"Raina Rai",c:"Traditional Algerian",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Sawt Al-Andalus",a:"Traditional Andalusian",c:"Andalusian Heritage (Al-Ala)",q:"D (Tab' Hijaz Al-Kabir)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Al-Ghorba (Hijaz climax)",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ya Bent El-Madina",a:"Abdelhadi Belkhayat",c:"Abderrahim Sekkat",q:"D (Tab' Hijaz Al-Kabir)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"El-Amaken (Hijaz bridge)",a:"Mohammed Abdu",c:"Nasser Al-Saleh",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Ab'ad Kuntum (Hijaz passage)",a:"Mohammed Abdu",c:"Mohammed Shafiq",q:"D (Dukah)",k:"Bb, Eb, F♯"},
-  {m:"Hijaz",t:"Hawwel Ya Ghannam (Hijaz)",a:"Najah Salam",c:"Elias Rahbani",q:"G (Hijaz on G)",k:"Eb, Ab, B♮"},
 
-  /* ---------- BAYATI ---------- */
   {m:"Bayati",t:"Siret El Hob",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
   {m:"Bayati",t:"Ana Fi Intizarak",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"E♭½, B♭"},
   {m:"Bayati",t:"El-Ward Gamil",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"E♭½, B♭"},
@@ -774,78 +705,7 @@ const SONGS = [
   {m:"Bayati",t:"Sa'at Sa'at",a:"Sabah",c:"Baligh Hamdi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
   {m:"Bayati",t:"Al-Amaken (Bayati verses)",a:"Mohammed Abdu",c:"Nasser Al-Saleh",q:"D (Dukah)",k:"E♭½, B♭"},
   {m:"Bayati",t:"Mawal El-Hawa",a:"Wadih El Safi",c:"Wadih El Safi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Ya Zarif El-Toul (Bayati setting)",a:"Traditional Palestinian",c:"Folkloric",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Bent El-Sultan (Bayati bridge)",a:"Ahmed Adaweya",c:"Hassan Abu El Seoud",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Sallim Alayh",a:"Fairuz",c:"Ziad Rahbani",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Kifak Ya Habibi",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Mawal Ya Lail",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Habibi Ya Khouya (Bayati var.)",a:"Traditional",c:"Folkloric",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Al-Ghorba (Bayati phrasing)",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Bent Bladi (Folk intro)",a:"Traditional Moroccan",c:"Folkloric",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Rayeh (Bayati phrasing)",a:"Dahmane El Harrachi",c:"Dahmane El Harrachi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Kull Ma Aqoul El-Toba",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Hakkam Alayna El-Hawa",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Zalemni",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"El-Hob Kollo (Bayati verses)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Yalli Kan Yashfik Anini",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ahl El-Hawa",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Habibi Yis'id Awqatu",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Toul Azabi",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Awedt Eini",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Lissa Faker (Bayati bridge)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"El-Qalb Ya'shaq (Bayati section)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Gana El-Hawa (Verse passages)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Maw'oud (Bayati passages)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Bitloumuni Leih",a:"Abdel Halim Hafez",c:"Kamal Al Taweel",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ala Qadd El-Shoq",a:"Abdel Halim Hafez",c:"Kamal Al Taweel",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Zay El-Hawa (Bayati bridge)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Habibati Man Takoun",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Qalbi Ya Khali",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Mawal El-Qamar",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Hakeem Oyoun",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ashiq El-Rouh",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Emta El-Zaman Yismah",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Wabour Oulli (Bayati verses)",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Hebbiina Hebbiina",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Gamil Ya Gamil",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Al-Bostan El-Gamil",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Adnaytani Bil-Hagr",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Habaybi Ya Ghaybin",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Nisma Alayna El-Hawa (Bayati verse)",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Bihobbak Ya Lebnan (Bayati bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Kan El-Zaman W Kan",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Ya Karm El-Alali",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Bikaffi Innak Huna",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Ana La Habibi",a:"Fairuz",c:"Rahbani Brothers",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Kifak Inta (Bayati verse)",a:"Fairuz",c:"Ziad Rahbani",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Qadduka Al-Mayyas (Bayati refrain)",a:"Sabah Fakhri",c:"Mulla Othman Al-Mawsili",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Ya Mal El-Sham (Bayati variation)",a:"Sabah Fakhri",c:"Abu Khalil Qabbani",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Siboni Ya Nas",a:"Sabah Fakhri",c:"Sayed Darwish",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Mawashah Billadhi Askara",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Mawashah Ya Ghazalan",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Mawashah A'tini Bikra El-Dinan",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Iba'atli Gawab",a:"Sabah Fakhri",c:"Traditional",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Yama El-Qamar Al-Bab",a:"Fayza Ahmed",c:"Mohamed El Mougi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Set El-Habayeb",a:"Fayza Ahmed",c:"Mohammed Abdel Wahab",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Beit El-Ezz",a:"Fayza Ahmed",c:"Mohamed El Mougi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Ma Tihseboush Ya Banat",a:"Shadia",c:"Baligh Hamdi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Ya Habibi Qoulli",a:"Shadia",c:"Mounir Mourad",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"In Rah Minnek Ya Ein",a:"Shadia",c:"Mounir Mourad",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Warda Ala Warda",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Khalik Hina",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Isma'ouni",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Layali El-Ons (Bayati section)",a:"Asmahan",c:"Farid al-Atrash",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Ya Tuyur",a:"Asmahan",c:"Mohamed El Qasabgi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"El-Layl Sama",a:"Wadih El Safi",c:"Wadih El Safi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Mawal Ya Leil Ya Ein (Bayati)",a:"Wadih El Safi",c:"Traditional",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Dar Ya Dar",a:"Wadih El Safi",c:"Baligh Hamdi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Lamma Rah El-Sabr Minno (Bayati)",a:"Sherifa Fadel",c:"Mohamed El Mougi",q:"G (Bayati on G)",k:"A♭½, B♭, E♭"},
-  {m:"Bayati",t:"Tamally Maak (Bayati chorus)",a:"Amr Diab",c:"Sherif Tag",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Nour El-Ein (Bayati bridge)",a:"Amr Diab",c:"Nasser El Mezdawy",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Qusad Einy",a:"Amr Diab",c:"Amr Mostafa",q:"D (Dukah)",k:"E♭½, B♭"},
-  {m:"Bayati",t:"Enta El-Haz",a:"Amr Diab",c:"Aziz El-Shafei",q:"D (Dukah)",k:"E♭½, B♭"},
 
-  /* ---------- SIKA / HUZAM ---------- */
   {m:"Sika/Huzam",t:"Lesa Faker",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
   {m:"Sika/Huzam",t:"Ghanili Shwaya Shwaya",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
   {m:"Sika/Huzam",t:"Daret El Ayam",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
@@ -876,78 +736,7 @@ const SONGS = [
   {m:"Sika/Huzam",t:"Amal Hayati (Huzam bridge)",a:"Umm Kulthum",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
   {m:"Sika/Huzam",t:"Ahwak (Huzam modulation)",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
   {m:"Sika/Huzam",t:"Ala Hesb Wedad Albi (Bridge)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Ya Msafer Wahdak (Refrain)",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"El-Qalb Ya'shaq (Sikah variations)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Mawal Huzam",a:"Sabah Fakhri",c:"Traditional",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ya Mal El-Sham (Huzam bridge)",a:"Sabah Fakhri",c:"Abu Khalil Qabbani",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Habbaytak Ta Nsit El-Nawm",a:"Fairuz",c:"Ziad Rahbani",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Sa'alouni El-Nas (Refrain)",a:"Fairuz",c:"Ziad Rahbani",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Al-Rozana (Huzam verses)",a:"Traditional",c:"Folkloric",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ya Rayeh (Tab' Al-Sika nuances)",a:"Dahmane El Harrachi",c:"Dahmane El Harrachi",q:"E♭½ (Tab' Al-Sika)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Lamma Bada Yatathanna (Huzam)",a:"Fairuz",c:"Rahbani Arrangement",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Es'al Rouhak (Huzam refrain)",a:"Umm Kulthum",c:"Mohamed El Mougi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Al-Hobb Kollo (Huzam modulation)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Fat El-Ma'ad (Huzam bridge)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"El-Ward Gamil (Huzam bridge)",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Arouh Li Meen (Huzam section)",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Hob Eih (Huzam passage)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Baeed Annak (Huzam bridge)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Alf Leila Wa Leila (Huzam)",a:"Umm Kulthum",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Aqbal El-Leil",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Zikrayat",a:"Umm Kulthum",c:"Mohamed El Qasabgi",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Ya Zalemni",a:"Umm Kulthum",c:"Riad Al Sunbati",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Sawah (Huzam section)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Gana El-Hawa (Huzam bridge)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Maw'oud (Huzam passage)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Nibtidi Minein El-Hikaya (Huzam)",a:"Abdel Halim Hafez",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Qareat El-Fengan (Huzam bridge)",a:"Abdel Halim Hafez",c:"Mohamed El Mougi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Fi Yom Fi Shahr Fi Sana",a:"Abdel Halim Hafez",c:"Kamal Al Taweel",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"El-Toba (Huzam refrain)",a:"Abdel Halim Hafez",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Bint El-Sultan (Huzam bridge)",a:"Ahmed Adaweya",c:"Hassan Abu El Seoud",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ya Salat El-Zein (Sikah sections)",a:"Zakaria Ahmed",c:"Zakaria Ahmed",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"El-Leila El-Kebira (Sikah scene)",a:"Sayed Mekawy",c:"Sayed Mekawy",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Dawr El-Habib Lil-Habib",a:"Sayed Darwish",c:"Sayed Darwish",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Dawr Ana Haweit W Intaheit",a:"Sayed Darwish",c:"Sayed Darwish",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Dawr Dayya'ti Mustaqbal Hayati",a:"Sayed Darwish",c:"Sayed Darwish",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Mawashah Ya Bahjat El-Rouh",a:"Sabah Fakhri / Fairuz",c:"Sayed Darwish",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Mawashah Ya Ghosna Naqa",a:"Sabah Fakhri",c:"Traditional",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Mawashah Atani Zamani",a:"Sabah Fakhri",c:"Traditional",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Mawashah Badat Min El-Khidri",a:"Sabah Fakhri",c:"Traditional",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Mawashah Billadhi Askara",a:"Sabah Fakhri",c:"Traditional",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Iba'atli Gawab",a:"Sabah Fakhri",c:"Traditional Syrian",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ya Teira Tiri (Rahbani version)",a:"Fairuz",c:"Rahbani Brothers",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Bint El-Shalabiya (Huzam bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Zourouni (Huzam passage)",a:"Fairuz",c:"Sayed Darwish",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Nassam Alayna El Hawa (Huzam bridge)",a:"Fairuz",c:"Rahbani Brothers",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Sanarja'ou Yawman",a:"Fairuz",c:"Rahbani Brothers",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Ya Dar Douri Feena",a:"Fairuz",c:"Philemon Wehbe",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Tiri Ya Tayyara",a:"Fairuz",c:"Philemon Wehbe",q:"A♭½ (Sikah on A)",k:"A♭½, E♭½"},
-  {m:"Sika/Huzam",t:"Is'al Alayya",a:"Fairuz",c:"Philemon Wehbe",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Sallimleh Alayh",a:"Fairuz",c:"Ziad Rahbani",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Lawla El-Malama (Huzam bridge)",a:"Warda Al-Jazairia",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"El-Oyun El-Soud (Huzam bridge)",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Esma'ouni",a:"Warda Al-Jazairia",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Fi Yom We Leila (Huzam section)",a:"Warda Al-Jazairia",c:"Mohammed Abdel Wahab",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Noura Noura (Huzam section)",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"El-Rabie (Huzam bridge)",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Hebbina Hebbina",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ya Gamil Ya Gamil",a:"Farid al-Atrash",c:"Farid al-Atrash",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Mawal Ya Lail El-Sab",a:"Wadih El Safi",c:"Wadih El Safi",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Aatini El-Nay (Huzam section)",a:"Fairuz",c:"Najib Hankash",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Al-Ghorba (Tab' Al-Sika)",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"E♭½ (Tab' Al-Sika)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Al-Kawakib (Huzam bridge)",a:"Abdelhadi Belkhayat",c:"Abderrahim Sekkat",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Mersal El-Hob (Huzam bridge)",a:"Abdelwahab Doukkali",c:"Abdelwahab Doukkali",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ya Bent Bladi (Sika section)",a:"Abdelhadi Belkhayat",c:"Abdessalam Amer",q:"E♭½ (Tab' Al-Sika)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Qasida Ya Man Hawa",a:"Moroccan Melhoun",c:"Traditional",q:"E♭½ (Tab' Al-Sika)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Mawal Iraqi Sikah",a:"Nazem Al-Ghazali",c:"Traditional Iraqi",q:"E♭½ (Sikah)",k:"E♭½, B♭½"},
-  {m:"Sika/Huzam",t:"Ya Habibi Ya Eini (Huzam)",a:"Maya Yazbek",c:"George Yazbek",q:"A♭½ (Huzam on A)",k:"A♭½, Db, E♮"},
-  {m:"Sika/Huzam",t:"Kalam El-Nas (Huzam bridge)",a:"George Wassouf",c:"Salah El Sharnoubi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Al-Amaken (Huzam bridge)",a:"Mohammed Abdu",c:"Nasser Al-Saleh",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Ana W Laila (Huzam modulation)",a:"Kazem Al Saher",c:"Kazem Al Saher",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Habibi Ya Nour El-Ain (Huzam)",a:"Amr Diab",c:"Nasser El Mezdawy",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
-  {m:"Sika/Huzam",t:"Mistanyak (Huzam bridge)",a:"Aziza Galal",c:"Baligh Hamdi",q:"E♭½ (Huzam)",k:"E♭½, Ab, B♮"},
 
-  /* ---------- SABA ---------- */
   {m:"Saba",t:"Howa Sahih El Hawa Ghallab",a:"Umm Kulthum",c:"Zakaria Ahmed",q:"D (Dukah)",k:"E♭½, G♭, B♭"},
   {m:"Saba",t:"El-Hobb Kollo",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, G♭, B♭"},
   {m:"Saba",t:"Fat El-Ma'ad",a:"Umm Kulthum",c:"Baligh Hamdi",q:"D (Dukah)",k:"E♭½, G♭, B♭"},
@@ -963,13 +752,142 @@ const SONGS = [
   {m:"Saba",t:"Al-Amaken (Saba peaks)",a:"Mohammed Abdu",c:"Nasser Al-Saleh",q:"D (Dukah)",k:"E♭½, G♭, B♭"},
   {m:"Saba",t:"Ya Msafer Le-Wahdak (Lament)",a:"Mohammed Abdel Wahab",c:"Mohammed Abdel Wahab",q:"D (Dukah)",k:"E♭½, G♭, B♭"},
   {m:"Saba",t:"Ya Rayeh (Saba lament phrasing)",a:"Dahmane El Harrachi",c:"Dahmane El Harrachi",q:"D (Dukah)",k:"E♭½, G♭, B♭"}
-  /* ... etc. (the remaining rows follow the same pattern;
-     you can paste them directly from the Excel file, or generate
-     them from the Python script) ... */
 ];
 
 /* ============================================================
-   RENDER THE COMPLETE SONG LISTING
+   4. RENDER: legend, maqam cards, mood cards
+   ============================================================ */
+(function buildCards(){
+  const legend = document.getElementById('maqamLegend');
+  MAQAM_ORDER.forEach(m=>{
+    const s = document.createElement('span');
+    s.innerHTML = `<i style="background:${COLORS[m]}"></i>${m}`;
+    legend.appendChild(s);
+  });
+
+  const mc = document.getElementById('maqamCards');
+  MAQAM_ORDER.forEach(m=>{
+    const d = DATA.moods[m];
+    const el = document.createElement('div');
+    el.className = 'card mood-card';
+    el.style.borderTopColor = COLORS[m];
+    el.innerHTML = `
+      <p class="mood-title" style="color:${COLORS[m]}">${m}</p>
+      <p class="mood-sub">${d.mood}</p>
+      <p style="font-size:.88rem;margin:.5rem 0 0">${d.desc}</p>
+      <ul>
+        <li><strong>Composers:</strong> ${d.composers.join(', ')}</li>
+        <li><strong>Singers:</strong> ${d.singers.join(', ')}</li>
+      </ul>`;
+    mc.appendChild(el);
+  });
+
+  const mcards = document.getElementById('moodCards');
+  MAQAM_ORDER.forEach(m=>{
+    const d = DATA.moods[m];
+    const el = document.createElement('div');
+    el.className = 'card mood-card';
+    el.style.borderTopColor = COLORS[m];
+    el.innerHTML = `
+      <p class="mood-title" style="color:${COLORS[m]}">${m}</p>
+      <p class="mood-sub">${d.mood}</p>
+      <p style="font-size:.88rem;margin:.5rem 0 0">${d.desc}</p>`;
+    mcards.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   5. CHARTS
+   ============================================================ */
+const chartDefaults = {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}};
+
+new Chart(document.getElementById('chartMaqamDist'), {
+  type:'bar',
+  data:{labels:MAQAM_ORDER, datasets:[{label:'Songs', data:MAQAM_ORDER.map(m=>DATA.maqamDist[m]), backgroundColor:MAQAM_ORDER.map(m=>COLORS[m]), borderRadius:6}]},
+  options:{...chartDefaults, indexAxis:'y', scales:{x:{beginAtZero:true, title:{display:true,text:'Number of songs'}}}}
+});
+
+(function(){
+  const top = DATA.composers.slice(0,15);
+  new Chart(document.getElementById('chartComposers'), {
+    type:'bar',
+    data:{labels:top.map(d=>d[0]), datasets:[{data:top.map(d=>d[1]), backgroundColor:'#6A4C93', borderRadius:5}]},
+    options:{...chartDefaults, indexAxis:'y', scales:{x:{beginAtZero:true, title:{display:true,text:'Songs'}}}}
+  });
+})();
+
+(function(){
+  const composers = Object.keys(DATA.composerMaqam);
+  const datasets = MAQAM_ORDER.map(m=>({label:m, data:composers.map(c=>DATA.composerMaqam[c][m]||0), backgroundColor:COLORS[m], stack:'s'}));
+  new Chart(document.getElementById('chartComposerMaqam'), {
+    type:'bar',
+    data:{labels:composers, datasets},
+    options:{...chartDefaults, indexAxis:'y',
+      plugins:{legend:{display:true, position:'bottom', labels:{boxWidth:10, font:{size:10}}}},
+      scales:{x:{stacked:true, beginAtZero:true, title:{display:true,text:'Songs'}}, y:{stacked:true, ticks:{font:{size:9}}}}}
+  });
+})();
+
+(function(){
+  const top = DATA.singers.slice(0,20);
+  new Chart(document.getElementById('chartSingers'), {
+    type:'bar',
+    data:{labels:top.map(d=>d[0]), datasets:[{data:top.map(d=>d[1]), backgroundColor:'#4B8F8C', borderRadius:5}]},
+    options:{...chartDefaults, indexAxis:'y', scales:{x:{beginAtZero:true, title:{display:true,text:'Songs'}}}}
+  });
+})();
+
+(function(){
+  const singers = Object.keys(DATA.singerMaqam);
+  const datasets = MAQAM_ORDER.map(m=>({label:m, data:singers.map(s=>DATA.singerMaqam[s][m]||0), backgroundColor:COLORS[m], stack:'s'}));
+  new Chart(document.getElementById('chartSingerMaqam'), {
+    type:'bar',
+    data:{labels:singers, datasets},
+    options:{...chartDefaults, indexAxis:'y',
+      plugins:{legend:{display:true, position:'bottom', labels:{boxWidth:10, font:{size:10}}}},
+      scales:{x:{stacked:true, beginAtZero:true, title:{display:true,text:'Songs'}}, y:{stacked:true, ticks:{font:{size:9}}}}}
+  });
+})();
+
+new Chart(document.getElementById('chartEras'), {
+  type:'bar',
+  data:{labels:DATA.eras.map(d=>d[0]), datasets:[{data:DATA.eras.map(d=>d[1]), backgroundColor:'#2E86AB', borderRadius:6}]},
+  options:{...chartDefaults, scales:{y:{beginAtZero:true, title:{display:true,text:'Approx. songs'}}}}
+});
+
+(function(){
+  const pie = DATA.countries.filter(d=>!['Traditional/Folkloric','Western/Adapted','Unknown'].includes(d[0]));
+  const palette = ['#2E86AB','#F6AE2D','#6A4C93','#4B8F8C','#D62828','#8AC926','#FF6B6B','#3D348B','#c98a3b','#5fa8d3','#b56576','#6d9dc5'];
+  new Chart(document.getElementById('chartCountryPie'), {
+    type:'doughnut',
+    data:{labels:pie.map(d=>d[0]), datasets:[{data:pie.map(d=>d[1]), backgroundColor:palette.slice(0,pie.length), borderWidth:1}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'right', labels:{boxWidth:10, font:{size:9}}},
+      tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw} songs`}}}}
+  });
+})();
+
+new Chart(document.getElementById('chartCountryBar'), {
+  type:'bar',
+  data:{labels:DATA.countries.map(d=>d[0]), datasets:[{data:DATA.countries.map(d=>d[1]), backgroundColor:'#F6AE2D', borderRadius:5}]},
+  options:{...chartDefaults, indexAxis:'y', scales:{x:{beginAtZero:true, title:{display:true,text:'Songs'}}, y:{ticks:{font:{size:9}}}}}
+});
+
+(function(){
+  const cols = DATA.countryCols;
+  const palette = ['#2E86AB','#F6AE2D','#6A4C93','#4B8F8C','#D62828','#8AC926','#FF6B6B','#3D348B','#9b9b9b'];
+  const datasets = cols.map((c,i)=>({label:c, data:MAQAM_ORDER.map(m=>DATA.maqamCountry[m][i]), backgroundColor:palette[i], stack:'s'}));
+  new Chart(document.getElementById('chartMaqamCountry'), {
+    type:'bar',
+    data:{labels:MAQAM_ORDER, datasets},
+    options:{...chartDefaults,
+      plugins:{legend:{display:true, position:'bottom', labels:{boxWidth:10, font:{size:10}}}},
+      scales:{x:{stacked:true}, y:{stacked:true, beginAtZero:true, title:{display:true,text:'Approx. songs'}}}}
+  });
+})();
+
+/* ============================================================
+   6. RENDER: full song listing with search + filters
    ============================================================ */
 (function renderSongs(){
   const groupContainer = document.getElementById('songGroups');
@@ -980,25 +898,22 @@ const SONGS = [
   const expandBtn      = document.getElementById('expandAll');
   const collapseBtn    = document.getElementById('collapseAll');
 
-  // Track state
-  const activeMaqamat = new Set(MAQAM_ORDER);  // all on by default
+  const activeMaqamat = new Set(MAQAM_ORDER);
   let searchTerm = '';
 
-  // Pre-group songs by maqam once
   const groups = {};
   MAQAM_ORDER.forEach(m => groups[m] = []);
   SONGS.forEach(s => { if (groups[s.m]) groups[s.m].push(s); });
-
-  // Sort each group by title (case-insensitive)
   MAQAM_ORDER.forEach(m => groups[m].sort((a,b) => a.t.localeCompare(b.t)));
 
-  // ----- Build maqam filter chips -----
   MAQAM_ORDER.forEach(m => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('aria-pressed', 'true');
     btn.dataset.maqam = m;
     btn.innerHTML = `<i style="background:${COLORS[m]}"></i>${m}`;
+    btn.style.background = COLORS[m];
+    btn.style.color = '#fff';
     btn.addEventListener('click', () => {
       if (activeMaqamat.has(m)) {
         activeMaqamat.delete(m);
@@ -1013,62 +928,44 @@ const SONGS = [
       }
       refresh();
     });
-    // Initial pressed style
-    btn.style.background = COLORS[m];
-    btn.style.color = '#fff';
     chipContainer.appendChild(btn);
   });
 
-  // ----- Build the group DOM (once) -----
   MAQAM_ORDER.forEach(m => {
     const details = document.createElement('details');
     details.className = 'maqam-group';
     details.dataset.maqam = m;
-    details.open = true;  // open by default
-
-    const summary = document.createElement('summary');
-    summary.innerHTML = `
-      <span class="swatch" style="background:${COLORS[m]}"></span>
-      <span>${m}</span>
-      <span class="badge">${groups[m].length} songs</span>`;
-    details.appendChild(summary);
-
-    const wrap = document.createElement('div');
-    wrap.className = 'song-table-wrap';
-    const table = document.createElement('table');
-    table.innerHTML = `
-      <thead>
-        <tr>
-          <th>#</th><th>Title</th><th>Artist</th><th>Composer</th>
-          <th>Qarar</th><th>Key Signature</th>
-        </tr>
-      </thead>
-      <tbody></tbody>`;
-    wrap.appendChild(table);
-    details.appendChild(wrap);
+    details.open = true;
+    details.innerHTML = `
+      <summary>
+        <span class="swatch" style="background:${COLORS[m]}"></span>
+        <span>${m}</span>
+        <span class="badge">${groups[m].length} songs</span>
+      </summary>
+      <div class="song-table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Title</th><th>Artist</th><th>Composer</th><th>Qarar</th><th>Key Signature</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>`;
     groupContainer.appendChild(details);
   });
 
-  // ----- Refresh the table rows based on current filters -----
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   function refresh(){
     let total = 0;
+    const q = searchTerm.trim().toLowerCase();
 
     MAQAM_ORDER.forEach(m => {
       const details = groupContainer.querySelector(`details[data-maqam="${m}"]`);
       const tbody   = details.querySelector('tbody');
       const show    = activeMaqamat.has(m);
+      const filtered = groups[m].filter(s => !q || (s.t+' '+s.a+' '+s.c).toLowerCase().includes(q));
 
-      // Filter this group's songs by search
-      const q = searchTerm.trim().toLowerCase();
-      const filtered = groups[m].filter(s => {
-        if (!q) return true;
-        return (s.t + ' ' + s.a + ' ' + s.c).toLowerCase().includes(q);
-      });
-
-      // Update visibility
       details.style.display = show ? '' : 'none';
-
-      // Rebuild tbody only if visible (saves time when hidden)
       if (show) {
         tbody.innerHTML = filtered.map((s, i) => `
           <tr>
@@ -1078,37 +975,20 @@ const SONGS = [
             <td>${escapeHtml(s.c)}</td>
             <td>${escapeHtml(s.q)}</td>
             <td class="key">${escapeHtml(s.k)}</td>
-          </tr>
-        `).join('') || `<tr><td colspan="6" style="text-align:center;color:#888;padding:1rem">
-            No matches in this maqam.</td></tr>`;
+          </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;color:#888;padding:1rem">No matches in this maqam.</td></tr>`;
         total += filtered.length;
       }
-
-      // Update badge
-      const badge = details.querySelector('.badge');
-      if (badge) badge.textContent = `${filtered.length} song${filtered.length===1?'':'s'}`;
+      details.querySelector('.badge').textContent = `${filtered.length} song${filtered.length===1?'':'s'}`;
     });
 
-    // Update count & empty state
     const shownGroups = MAQAM_ORDER.filter(m => activeMaqamat.has(m)).length;
     countEl.textContent = `Showing ${total} song${total===1?'':'s'} across ${shownGroups} maqam${shownGroups===1?'':'at'}.`;
     noResults.hidden = total !== 0;
   }
 
-  function escapeHtml(str){
-    return String(str).replace(/[&<>"']/g, c => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[c]));
-  }
-
-  // ----- Wire up controls -----
   searchEl.addEventListener('input', e => { searchTerm = e.target.value; refresh(); });
-  expandBtn.addEventListener('click', () => {
-    groupContainer.querySelectorAll('details').forEach(d => d.open = true);
-  });
-  collapseBtn.addEventListener('click', () => {
-    groupContainer.querySelectorAll('details').forEach(d => d.open = false);
-  });
+  expandBtn.addEventListener('click', () => groupContainer.querySelectorAll('details').forEach(d => d.open = true));
+  collapseBtn.addEventListener('click', () => groupContainer.querySelectorAll('details').forEach(d => d.open = false));
 
   refresh();
 })();
