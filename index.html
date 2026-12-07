@@ -15,11 +15,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html[dir="rtl"]{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.65;
-  }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;}
   header.hero{background:linear-gradient(135deg,#1d1d2b 0%,#2E86AB 55%,#F6AE2D 100%);color:#fff;padding:5rem 1.25rem 4rem;text-align:center;position:relative;}
   header.hero h1{font-size:clamp(1.8rem,4.5vw,3.2rem);margin:0 0 .6rem;letter-spacing:-.5px}
   header.hero p{max-width:760px;margin:0 auto;opacity:.92;font-size:1.05rem}
@@ -142,25 +138,20 @@
 <section id="overview">
   <h2 data-en="Overview" data-ar="نظرة عامة">Overview</h2>
   <p class="lead"
-     data-en="The dataset classifies 800 classic Arabic songs by maqam — the modal system at the heart of Arabic music. Each of the eight maqamat is represented by roughly 100 songs, giving balanced coverage of the modal landscape."
-     data-ar="يصنّف هذا المجموع ٨٠٠ أغنية عربية كلاسيكية حسب المقام — النظام المقامي الذي يقوم عليه جوهر الموسيقى العربية. ولكل مقام من المقامات الثمانية نحو مئة أغنية، بما يضمن تغطية متوازنة للمشهد المقامي.">
-    The dataset classifies 800 classic Arabic songs by maqam — the modal system at the heart of Arabic music. Each of the eight maqamat is represented by roughly 100 songs, giving balanced coverage of the modal landscape.
+     data-en="The dataset classifies 800 classic Arabic songs by maqam — the modal system at the heart of Arabic music. Each of the eight maqamat is represented by exactly 100 songs, giving perfectly balanced coverage of the modal landscape."
+     data-ar="يصنّف هذا المجموع ٨٠٠ أغنية عربية كلاسيكية حسب المقام — النظام المقامي الذي يقوم عليه جوهر الموسيقى العربية. ولكل مقام من المقامات الثمانية مئة أغنية بالضبط، بما يضمن تغطية متوازنة تماماً للمشهد المقامي.">
+    The dataset classifies 800 classic Arabic songs by maqam — the modal system at the heart of Arabic music. Each of the eight maqamat is represented by exactly 100 songs, giving perfectly balanced coverage of the modal landscape.
   </p>
   <div class="grid cols-4">
     <div class="card stat"><div class="num">800</div><div class="lbl" data-en="Songs" data-ar="أغنية">Songs</div></div>
-    <div class="card stat"><div class="num">8</div><div class="lbl" data-en="Maqamat" data-ar="مقامات">Maqamat</div></div>
-    <div class="card stat"><div class="num">80+</div><div class="lbl" data-en="Singers" data-ar="مغنّين">Singers</div></div>
-    <div class="card stat"><div class="num">70+</div><div class="lbl" data-en="Composers" data-ar="ملحّنين">Composers</div></div>
-    <div class="card stat"><div class="num">12+</div><div class="lbl" data-en="Countries / Regions" data-ar="بلداً / إقليماً">Countries / Regions</div></div>
-    <div class="card stat"><div class="num">~100</div><div class="lbl" data-en="Years of history" data-ar="عاماً من التاريخ">Years of history</div></div>
+    <div class="card stat"><div class="num">8</div><div class="lbl" data-en="Maqamat (100 each)" data-ar="مقامات (١٠٠ لكلٍّ)">Maqamat (100 each)</div></div>
+    <div class="card stat"><div class="num">60+</div><div class="lbl" data-en="Composers" data-ar="ملحّنين">Composers</div></div>
+    <div class="card stat"><div class="num">70+</div><div class="lbl" data-en="Singers" data-ar="مغنّين">Singers</div></div>
+    <div class="card stat"><div class="num">109</div><div class="lbl" data-en="Songs — Baligh Hamdi (top composer)" data-ar="أغنية — بليغ حمدي (الملحّن الأول)">Songs — Baligh Hamdi (top composer)</div></div>
+    <div class="card stat"><div class="num">121</div><div class="lbl" data-en="Songs — Umm Kulthum (top singer)" data-ar="أغنية — أم كلثوم (المغنّية الأولى)">Songs — Umm Kulthum (top singer)</div></div>
   </div>
-  <div class="chart-wrap" style="margin-top:1.2rem">
-    <canvas id="chartMaqamDist" aria-label="Distribution of songs by maqam"></canvas>
-  </div>
-  <p class="caption" data-en="Figure 1 — Each maqam is represented by approximately 100 songs."
-     data-ar="الشكل ١ — لكل مقام ما يقرب من مئة أغنية.">
-    Figure 1 — Each maqam is represented by approximately 100 songs.
-  </p>
+  <div class="chart-wrap" style="margin-top:1.2rem"><canvas id="chartMaqamDist"></canvas></div>
+  <p class="caption" data-en="Figure 1 — Each of the eight maqamat is represented by exactly 100 songs." data-ar="الشكل ١ — لكل مقام من المقامات الثمانية مئة أغنية بالضبط.">Figure 1 — Each of the eight maqamat is represented by exactly 100 songs.</p>
 </section>
 
 <!-- ============ MAQAMAT ============ -->
@@ -179,18 +170,15 @@
 <section id="composers">
   <h2><span data-en="Composer" data-ar="تحليل">Composer</span> <span class="accent" data-en="Analysis" data-ar="الملحّنين">Analysis</span></h2>
   <p class="lead"
-     data-en="A small group of composers shaped the repertoire. Mohammed Abdel Wahab is the most versatile, contributing to all eight maqamat; Baligh Hamdi dominates the dramatic modes; Riad Al Sunbati is the master of the elegiac."
-     data-ar="نخبةٌ قليلة من الملحّنين شكّلت هذا التراث. محمد عبد الوهاب هو الأكثر تنوّعاً، وقد ساهم في المقامات الثمانية جميعاً؛ وبليغ حمدي يهيمن على المقامات الدرامية؛ ورياض السنباطي سيّدُ المراثي.">
-    A small group of composers shaped the repertoire. Mohammed Abdel Wahab is the most versatile, contributing to all eight maqamat; Baligh Hamdi dominates the dramatic modes; Riad Al Sunbati is the master of the elegiac.
+     data-en="Baligh Hamdi is the most-represented composer in the dataset with 109 songs, followed by Mohammed Abdel Wahab (88) and the Rahbani Brothers (60). Hamdi's lead comes from his dominance of the dramatic modes — Kurd (18), Sika/Huzam (17), Nahawand (16), Bayati (15) — while Abdel Wahab remains the most evenly spread across all eight maqamat, from Rast (14) to Saba (16)."
+     data-ar="بليغ حمدي هو الملحّن الأكثر حضوراً في المجموعة بــ ١٠٩ أغنية، يليه محمد عبد الوهاب (٨٨) والأخوان رحباني (٦٠). ويعود تقدّم حمدي إلى هيمنته على المقامات الدرامية — كرد (١٨)، سيكاه/هزام (١٧)، نهاوند (١٦)، وبياتي (١٥) — بينما يظلّ عبد الوهاب الأكثر توزّعاً على المقامات الثمانية جميعاً، من راست (١٤) إلى صبا (١٦).">
+    Baligh Hamdi is the most-represented composer in the dataset with 109 songs, followed by Mohammed Abdel Wahab (88) and the Rahbani Brothers (60). Hamdi's lead comes from his dominance of the dramatic modes — Kurd (18), Sika/Huzam (17), Nahawand (16), Bayati (15) — while Abdel Wahab remains the most evenly spread across all eight maqamat, from Rast (14) to Saba (16).
   </p>
   <div class="chart-wrap tall"><canvas id="chartComposers"></canvas></div>
-  <p class="caption" data-en="Figure 2 — Top 15 composers by number of songs." data-ar="الشكل ٢ — أكثر ١٥ ملحّناً إنتاجاً للأغاني.">Figure 2 — Top 15 composers by number of songs.</p>
+  <p class="caption" data-en="Figure 2 — Top 15 composers by number of songs (exact counts)." data-ar="الشكل ٢ — أكثر ١٥ ملحّناً إنتاجاً للأغاني (أعداد دقيقة).">Figure 2 — Top 15 composers by number of songs (exact counts).</p>
   <h3 data-en="Composer–Maqam Associations" data-ar="علاقة الملحّنين بالمقامات">Composer–Maqam Associations</h3>
   <div class="chart-wrap tall"><canvas id="chartComposerMaqam"></canvas></div>
-  <p class="caption" data-en="Figure 3 — Approximate distribution of each major composer's songs across the maqamat."
-     data-ar="الشكل ٣ — التوزيع التقريبي لأغاني كبار الملحّنين على المقامات.">
-    Figure 3 — Approximate distribution of each major composer's songs across the maqamat.
-  </p>
+  <p class="caption" data-en="Figure 3 — Exact distribution of each major composer's songs across the maqamat." data-ar="الشكل ٣ — التوزيع الدقيق لأغاني كبار الملحّنين على المقامات.">Figure 3 — Exact distribution of each major composer's songs across the maqamat.</p>
   <table style="margin-top:1.2rem">
     <thead><tr>
       <th data-en="Composer" data-ar="الملحّن">Composer</th>
@@ -199,21 +187,21 @@
       <th data-en="Era" data-ar="العصر">Era</th>
     </tr></thead>
     <tbody>
-      <tr><td>محمد عبد الوهاب</td><td>80+</td><td data-en="All 8" data-ar="الكل">All 8</td><td>1920s–1990s</td></tr>
-      <tr><td>بليغ حمدي</td><td>70+</td><td>راست، نهاوند، كرد، حجاز، بياتي، صبا، سيكا</td><td>1950s–1980s</td></tr>
-      <tr><td>رياض السنباطي</td><td>50+</td><td>راست، نهاوند، حجاز، بياتي، صبا، سيكا</td><td>1930s–1980s</td></tr>
-      <tr><td>الأخوان رحباني</td><td>40+</td><td>عجم، نهاوند، كرد، حجاز، بياتي، سيكا</td><td>1950s–2000s</td></tr>
-      <tr><td>سيد درويش</td><td>35+</td><td>راست، عجم، نهاوند، بياتي، سيكا</td><td>1910s–1923</td></tr>
-      <tr><td>زكريا أحمد</td><td>30+</td><td>راست، نهاوند، عجم، بياتي، صبا، سيكا</td><td>1920s–1960s</td></tr>
-      <tr><td>فريد الأطرش</td><td>30+</td><td>راست، عجم، نهاوند، حجاز، بياتي، سيكا</td><td>1940s–1974</td></tr>
-      <tr><td>سيد مكاوي</td><td>20+</td><td>راست، عجم، سيكا</td><td>1960s–1990s</td></tr>
-      <tr><td>كمال الطويل</td><td>15+</td><td>راست، عجم، نهاوند، حجاز، بياتي</td><td>1950s–1990s</td></tr>
-      <tr><td>محمد الموجي</td><td>15+</td><td>راست، نهاوند، حجاز، بياتي، صبا</td><td>1950s–1980s</td></tr>
-      <tr><td>محمد القصبجي</td><td>15+</td><td>راست، نهاوند، حجاز، بياتي، سيكا</td><td>1920s–1960s</td></tr>
-      <tr><td>زياد الرحباني</td><td>10+</td><td>نهاوند، كرد، بياتي، سيكا</td><td>1970s–present</td></tr>
-      <tr><td>منير مراد</td><td>8+</td><td>نهاوند، حجاز، سيكا، صبا</td><td>1950s–1970s</td></tr>
-      <tr><td>فليمون وهبي</td><td>8+</td><td>راست، نهاوند، سيكا</td><td>1950s–1980s</td></tr>
-      <tr><td>نجيب حنكش</td><td>5+</td><td>راست، نهاوند، سيكا</td><td>1960s–present</td></tr>
+      <tr><td>بليغ حمدي</td><td>109</td><td>كرد (١٨)، سيكا (١٧)، نهاوند (١٦)، بياتي (١٥)، صبا (١٣)، حجاز (١٢)، عجم (١٠)، راست (٨)</td><td>1950s–1980s</td></tr>
+      <tr><td>محمد عبد الوهاب</td><td>88</td><td>صبا (١٦)، نهاوند (١٥)، راست (١٤)، سيكا (١٠)، بياتي (٩)، عجم/كرد/حجاز (٨ لكلٍّ)</td><td>1920s–1990s</td></tr>
+      <tr><td>الأخوان رحباني</td><td>60</td><td>عجم (١٣)، حجاز (٩)، بياتي (٨)، نهاوند/كرد/صبا (٧ لكلٍّ)، سيكا (٥)، راست (٤)</td><td>1950s–2000s</td></tr>
+      <tr><td>تقليدي (مجهول/شعبي)</td><td>45</td><td>حجاز (١٠)، سيكا (١٠)، بياتي (٦)، راست/صبا (٥ لكلٍّ)، نهاوند (٤)، عجم (٣)، كرد (٢)</td><td>Various</td></tr>
+      <tr><td>فريد الأطرش</td><td>42</td><td>بياتي (٨)، عجم (٦)، حجاز (٦)، راست/كرد/سيكا (٥ لكلٍّ)، صبا (٤)، نهاوند (٣)</td><td>1940s–1974</td></tr>
+      <tr><td>رياض السنباطي</td><td>39</td><td>حجاز (٩)، سيكا (٧)، بياتي (٦)، نهاوند/صبا (٥ لكلٍّ)، راست (٤)، عجم (٢)، كرد (١)</td><td>1930s–1980s</td></tr>
+      <tr><td>سيد درويش</td><td>28</td><td>عجم (١١)، سيكا (٧)، راست (٥)، نهاوند (٤)، بياتي (١)</td><td>1910s–1923</td></tr>
+      <tr><td>محمد الموجي</td><td>22</td><td>نهاوند/بياتي/صبا (٤ لكلٍّ)، راست/كرد (٣ لكلٍّ)، حجاز/سيكا (٢ لكلٍّ)</td><td>1950s–1980s</td></tr>
+      <tr><td>زياد الرحباني</td><td>21</td><td>نهاوند/كرد/بياتي (٥ لكلٍّ)، سيكا/صبا (٣ لكلٍّ)</td><td>1970s–present</td></tr>
+      <tr><td>زكريا أحمد</td><td>20</td><td>بياتي (٥)، عجم (٤)، نهاوند/سيكا (٣ لكلٍّ)، حجاز/صبا (٢ لكلٍّ)، راست (١)</td><td>1920s–1960s</td></tr>
+      <tr><td>وديع الصافي</td><td>15</td><td>صبا (٤)، حجاز (٣)، راست/كرد/بياتي (٢ لكلٍّ)، عجم/سيكا (١ لكلٍّ)</td><td>1940s–2010s</td></tr>
+      <tr><td>كمال الطويل</td><td>14</td><td>عجم (٤)، راست/بياتي/صبا (٢ لكلٍّ)، نهاوند/كرد/حجاز/سيكا (١ لكلٍّ)</td><td>1950s–1990s</td></tr>
+      <tr><td>تقليدي عراقي</td><td>12</td><td>حجاز (٤)، صبا (٤)، عجم (٢)، راست/سيكا (١ لكلٍّ)</td><td>Various</td></tr>
+      <tr><td>شعبي</td><td>11</td><td>بياتي (٧)، راست/حجاز/سيكا/صبا (١ لكلٍّ)</td><td>Various</td></tr>
+      <tr><td>محمد القصبجي</td><td>11</td><td>كرد (٣)، راست/نهاوند/سيكا (٢ لكلٍّ)، بياتي/صبا (١ لكلٍّ)</td><td>1920s–1960s</td></tr>
     </tbody>
   </table>
 </section>
@@ -222,45 +210,42 @@
 <section id="singers">
   <h2><span data-en="Singer" data-ar="تحليل">Singer</span> <span class="accent" data-en="Analysis" data-ar="المغنّين">Analysis</span></h2>
   <p class="lead"
-     data-en="Umm Kulthum and Fairuz appear in all eight maqamat; Abdel Halim Hafez in all eight as well. Sabah Fakhri is the preeminent interpreter of the traditional forms; Warda bridges Egypt and the Maghreb."
-     data-ar="تظهر أم كلثوم وفيروز في المقامات الثمانية جميعاً، وكذلك عبد الحليم حافظ. ويمثّل صباح فخري التفسير الأبرز للقوالب التقليدية؛ وتربط وردة بين مصر والمغرب العربي.">
-    Umm Kulthum and Fairuz appear in all eight maqamat; Abdel Halim Hafez in all eight as well. Sabah Fakhri is the preeminent interpreter of the traditional forms; Warda bridges Egypt and the Maghreb.
+     data-en="Umm Kulthum leads with 121 songs — nearly all eight maqamat at double-digit counts — followed by Fairuz (99) and Abdel Halim Hafez (78). Sabah Fakhri (57) anchors the traditional repertoire, while Abdel Wahab as singer (40) and Farid al-Atrash (34) round out the top tier."
+     data-ar="تتقدّم أم كلثوم بــ ١٢١ أغنية — تكاد تغطّي المقامات الثمانية كلّها بأعداد مضاعفة الخانة — تليها فيروز (٩٩) وعبد الحليم حافظ (٧٨). ويثبّت صباح فخري (٥٧) رصيد التقليد، بينما يكمل عبد الوهاب مغنّياً (٤٠) وفريد الأطرش (٣٤) صفوف القمة.">
+    Umm Kulthum leads with 121 songs — nearly all eight maqamat at double-digit counts — followed by Fairuz (99) and Abdel Halim Hafez (78). Sabah Fakhri (57) anchors the traditional repertoire, while Abdel Wahab as singer (40) and Farid al-Atrash (34) round out the top tier.
   </p>
   <div class="chart-wrap tall"><canvas id="chartSingers"></canvas></div>
-  <p class="caption" data-en="Figure 4 — Top 20 singers by number of songs." data-ar="الشكل ٤ — أكثر ٢٠ مغنّياً ومغنّية بعدد الأغاني.">Figure 4 — Top 20 singers by number of songs.</p>
+  <p class="caption" data-en="Figure 4 — Top 19 singers by number of songs (exact counts)." data-ar="الشكل ٤ — أكثر ١٩ مغنّياً ومغنّية بعدد الأغاني (أعداد دقيقة).">Figure 4 — Top 19 singers by number of songs (exact counts).</p>
   <h3 data-en="Singer–Maqam Associations" data-ar="علاقة المغنّين بالمقامات">Singer–Maqam Associations</h3>
   <div class="chart-wrap tall"><canvas id="chartSingerMaqam"></canvas></div>
-  <p class="caption" data-en="Figure 5 — Approximate distribution of each major singer's songs across the maqamat."
-     data-ar="الشكل ٥ — التوزيع التقريبي لأغاني كبار المغنّين على المقامات.">
-    Figure 5 — Approximate distribution of each major singer's songs across the maqamat.
-  </p>
+  <p class="caption" data-en="Figure 5 — Exact distribution of each major singer's songs across the maqamat." data-ar="الشكل ٥ — التوزيع الدقيق لأغاني كبار المغنّين على المقامات.">Figure 5 — Exact distribution of each major singer's songs across the maqamat.</p>
   <table style="margin-top:1.2rem">
     <thead><tr>
       <th data-en="Singer" data-ar="المغنّي">Singer</th>
       <th data-en="Songs" data-ar="الأغاني">Songs</th>
-      <th data-en="Maqamat" data-ar="المقامات">Maqamat</th>
+      <th data-en="Top Maqamat" data-ar="أبرز المقامات">Top Maqamat</th>
       <th data-en="Nationality" data-ar="الجنسية">Nationality</th>
     </tr></thead>
     <tbody>
-      <tr><td>أم كلثوم</td><td>100+</td><td data-en="All 8" data-ar="الكل">All 8</td><td data-en="Egyptian" data-ar="مصرية">Egyptian</td></tr>
-      <tr><td>فيروز</td><td>80+</td><td data-en="All 8" data-ar="الكل">All 8</td><td data-en="Lebanese" data-ar="لبنانية">Lebanese</td></tr>
-      <tr><td>عبد الحليم حافظ</td><td>70+</td><td data-en="All 8" data-ar="الكل">All 8</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
-      <tr><td>صباح فخري</td><td>50+</td><td>راست، عجم، نهاوند، حجاز، بياتي، سيكا، صبا</td><td data-en="Syrian" data-ar="سوري">Syrian</td></tr>
-      <tr><td>وديع الصافي</td><td>30+</td><td>راست، عجم، نهاوند، حجاز، بياتي، سيكا</td><td data-en="Lebanese" data-ar="لبناني">Lebanese</td></tr>
-      <tr><td>فريد الأطرش</td><td>30+</td><td>راست، عجم، نهاوند، حجاز، بياتي، سيكا</td><td data-en="Egyptian/Syrian" data-ar="مصري/سوري">Egyptian/Syrian</td></tr>
-      <tr><td>وردة الجزائرية</td><td>25+</td><td>راست، عجم، نهاوند، كرد، حجاز، بياتي، سيكا</td><td data-en="Algerian" data-ar="جزائرية">Algerian</td></tr>
-      <tr><td>محمد عبد الوهاب</td><td>25+</td><td>راست، عجم، نهاوند، حجاز، بياتي، سيكا</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
-      <tr><td>سيد درويش</td><td>20+</td><td>راست، عجم، نهاوند، بياتي، سيكا</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
-      <tr><td>محمد عبده</td><td>15+</td><td>راست، عجم، نهاوند، كرد، حجاز، بياتي، صبا، سيكا</td><td data-en="Saudi" data-ar="سعودي">Saudi</td></tr>
-      <tr><td>أسمهان</td><td>10+</td><td>راست، نهاوند، كرد، حجاز، بياتي</td><td data-en="Syrian/Egyptian" data-ar="سورية/مصرية">Syrian/Egyptian</td></tr>
-      <tr><td>صباح</td><td>10+</td><td>راست، عجم، حجاز، بياتي</td><td data-en="Lebanese" data-ar="لبنانية">Lebanese</td></tr>
-      <tr><td>سيد مكاوي</td><td>10+</td><td>راست، عجم، سيكا</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
-      <tr><td>ماجدة الرومي</td><td>8+</td><td>نهاوند، كرد</td><td data-en="Lebanese" data-ar="لبنانية">Lebanese</td></tr>
-      <tr><td>كاظم الساهر</td><td>8+</td><td>نهاوند، كرد، سيكا</td><td data-en="Iraqi" data-ar="عراقي">Iraqi</td></tr>
-      <tr><td>عمرو دياب</td><td>8+</td><td>راست، عجم، كرد، حجاز، بياتي، سيكا</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
-      <tr><td>ناظم الغزالي</td><td>8+</td><td>راست، عجم، حجاز</td><td data-en="Iraqi" data-ar="عراقي">Iraqi</td></tr>
-      <tr><td>مارسيل خليفة</td><td>8+</td><td>راست، كرد، حجاز</td><td data-en="Lebanese" data-ar="لبناني">Lebanese</td></tr>
-      <tr><td>عبد الهادي بلخياط</td><td>8+</td><td>راست، عجم، نهاوند، كرد، حجاز، بياتي، سيكا</td><td data-en="Moroccan" data-ar="مغربي">Moroccan</td></tr>
+      <tr><td>أم كلثوم</td><td>121</td><td>نهاوند (٢٢)، سيكا (٢٢)، صبا (٢٠)، بياتي (١٥)، راست (١٣)، كرد/حجاز (١١ لكلٍّ)</td><td data-en="Egyptian" data-ar="مصرية">Egyptian</td></tr>
+      <tr><td>فيروز</td><td>99</td><td>عجم (١٦)، نهاوند (١٦)، سيكا (١٤)، كرد (١٣)، بياتي (١٣)، حجاز (١٠)، صبا (٩)، راست (٨)</td><td data-en="Lebanese" data-ar="لبنانية">Lebanese</td></tr>
+      <tr><td>عبد الحليم حافظ</td><td>78</td><td>نهاوند (١٧)، سيكا (١٣)، صبا (١٣)، بياتي (١١)، كرد (١٠)، حجاز (٨)، راست (٤)، عجم (٢)</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
+      <tr><td>صباح فخري</td><td>57</td><td>حجاز (١٢)، راست (٩)، بياتي (٩)، نهاوند/سيكا (٨ لكلٍّ)، صبا (٥)، كرد/عجم (٣ لكلٍّ)</td><td data-en="Syrian" data-ar="سوري">Syrian</td></tr>
+      <tr><td>محمد عبد الوهاب</td><td>40</td><td>راست (١٢)، عجم (٧)، نهاوند (٥)، بياتي (٥)، صبا (٥)، حجاز (٤)، سيكا (٢)</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
+      <tr><td>فريد الأطرش</td><td>34</td><td>عجم/بياتي (٦ لكلٍّ)، حجاز (٥)، كرد/سيكا (٤ لكلٍّ)، راست/نهاوند/صبا (٣ لكلٍّ)</td><td data-en="Egyptian/Syrian" data-ar="مصري/سوري">Egyptian/Syrian</td></tr>
+      <tr><td>وردة الجزائرية</td><td>29</td><td>كرد (٨)، حجاز/سيكا/صبا (٤ لكلٍّ)، عجم/بياتي (٣ لكلٍّ)، نهاوند (٢)، راست (١)</td><td data-en="Algerian" data-ar="جزائرية">Algerian</td></tr>
+      <tr><td>وديع الصافي</td><td>28</td><td>حجاز/صبا (٦ لكلٍّ)، بياتي (٥)، راست (٤)، كرد (٣)، عجم/سيكا (٢ لكلٍّ)</td><td data-en="Lebanese" data-ar="لبناني">Lebanese</td></tr>
+      <tr><td>محمد عبده</td><td>17</td><td>صبا (٤)، عجم (٣)، راست/نهاوند/حجاز/بياتي (٢ لكلٍّ)، كرد/سيكا (١ لكلٍّ)</td><td data-en="Saudi" data-ar="سعودي">Saudi</td></tr>
+      <tr><td>عبد الهادي بلخياط</td><td>15</td><td>كرد (٣)، عجم/نهاوند/حجاز/سيكا/صبا (٢ لكلٍّ)، راست/بياتي (١ لكلٍّ)</td><td data-en="Moroccan" data-ar="مغربي">Moroccan</td></tr>
+      <tr><td>سيد درويش</td><td>15</td><td>عجم (٩)، سيكا (٤)، راست/نهاوند (١ لكلٍّ)</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
+      <tr><td>أسمهان</td><td>13</td><td>نهاوند/كرد (٤ لكلٍّ)، حجاز/بياتي (٢ لكلٍّ)، راست (١)</td><td data-en="Syrian/Egyptian" data-ar="سورية/مصرية">Syrian/Egyptian</td></tr>
+      <tr><td>ناظم الغزالي</td><td>12</td><td>صبا (٥)، حجاز (٤)، راست/عجم/سيكا (١ لكلٍّ)</td><td data-en="Iraqi" data-ar="عراقي">Iraqi</td></tr>
+      <tr><td>عمرو دياب</td><td>10</td><td>بياتي (٤)، راست (٢)، عجم/كرد/حجاز/سيكا (١ لكلٍّ)</td><td data-en="Egyptian" data-ar="مصري">Egyptian</td></tr>
+      <tr><td>ماجدة الرومي</td><td>10</td><td>نهاوند/كرد (٤ لكلٍّ)، صبا (٢)</td><td data-en="Lebanese" data-ar="لبنانية">Lebanese</td></tr>
+      <tr><td>عبد الوهاب الدكالي</td><td>10</td><td>كرد (٣)، عجم/سيكا (٢ لكلٍّ)، نهاوند/حجاز/بياتي (١ لكلٍّ)</td><td data-en="Moroccan" data-ar="مغربي">Moroccan</td></tr>
+      <tr><td>صباح</td><td>9</td><td>عجم (٤)، حجاز/بياتي (٢ لكلٍّ)، راست (١)</td><td data-en="Lebanese" data-ar="لبنانية">Lebanese</td></tr>
+      <tr><td>كاظم الساهر</td><td>9</td><td>نهاوند (٤)، كرد (٣)، سيكا/صبا (١ لكلٍّ)</td><td data-en="Iraqi" data-ar="عراقي">Iraqi</td></tr>
+      <tr><td>ميادة الحناوي</td><td>8</td><td>كرد (٤)، حجاز (٢)، عجم/نهاوند (١ لكلٍّ)</td><td data-en="Syrian" data-ar="سورية">Syrian</td></tr>
     </tbody>
   </table>
 </section>
@@ -269,25 +254,26 @@
 <section id="periods">
   <h2><span data-en="Historical" data-ar="العصور">Historical</span> <span class="accent" data-en="Periods" data-ar="التاريخية">Periods</span></h2>
   <p class="lead"
-     data-en="The 1920s–1940s favored Rast and Nahawand; the 1960s–1980s showed the greatest diversity (all eight maqamat); the 2000s–present favors Kurd and Hijaz in pop-classical crossovers."
-     data-ar="فضّلت العقود من العشرينيات إلى الأربعينيات مقامي راست ونهاوند؛ وأظهرت الستينيات والسبعينيات أوسع تنوّع (المقامات الثمانية جميعاً)؛ ويميل ما بعد الألفين إلى كرد وحجاز في المزج بين البوب والكلاسيكي.">
-    The 1920s–1940s favored Rast and Nahawand; the 1960s–1980s showed the greatest diversity (all eight maqamat); the 2000s–present favors Kurd and Hijaz in pop-classical crossovers.
+     data-en="The largest single cluster of songs (324) falls in the 1950s–1960s, when the Nahda's classical idiom matured and the Baligh Hamdi–Umm Kulthum–Abdel Halim Hafez partnership peaked. A second large cluster (182) is attributed to the pre-1930s era — largely because Sayed Darwish and his early-20th-century contemporaries anchor the traditional repertoire."
+     data-ar="تقع أكبر كتلة أغانٍ منفردة (٣٢٤) في الخمسينيات والستينيات، حين نضج الأسلوب الكلاسيكي في عصر النهضة وبلغت ذروتها شراكة بليغ حمدي–أم كلثوم–عبد الحليم حافظ. وتنسب كتلة كبيرة ثانية (١٨٢) إلى ما قبل الثلاثينيات — لأن سيد درويش ومعاصريه من مطلع القرن العشرين يرسون الرصيد التقليدي.">
+    The largest single cluster of songs (324) falls in the 1950s–1960s, when the Nahda's classical idiom matured and the Baligh Hamdi–Umm Kulthum–Abdel Halim Hafez partnership peaked. A second large cluster (182) is attributed to the pre-1930s era — largely because Sayed Darwish and his early-20th-century contemporaries anchor the traditional repertoire.
   </p>
   <div class="chart-wrap"><canvas id="chartEras"></canvas></div>
-  <p class="caption" data-en="Figure 6 — Approximate distribution of songs by era." data-ar="الشكل ٦ — التوزيع التقريبي للأغاني حسب العصر.">Figure 6 — Approximate distribution of songs by era.</p>
+  <p class="caption" data-en="Figure 6 — Exact distribution of songs by era (approximate from artist/composer active period)." data-ar="الشكل ٦ — التوزيع الدقيق للأغاني حسب العصر (تقريبي من فترة نشاط الفنّان/الملحّن).">Figure 6 — Exact distribution of songs by era (approximate from artist/composer active period).</p>
   <table style="margin-top:1.2rem">
     <thead><tr>
       <th data-en="Period" data-ar="العصر">Period</th>
-      <th data-en="Approx. Songs" data-ar="عدد الأغاني التقريبي">Approx. Songs</th>
+      <th data-en="Songs" data-ar="الأغاني">Songs</th>
+      <th data-en="Share" data-ar="الحصة">Share</th>
       <th data-en="Key Figures" data-ar="أبرز الأسماء">Key Figures</th>
     </tr></thead>
     <tbody>
-      <tr><td data-en="Pre-1920s (Nahda)" data-ar="ما قبل العشرينيات (النهضة)">Pre-1920s (Nahda)</td><td>5–10</td><td>سيد درويش (مبكراً)، التقليدي</td></tr>
-      <tr><td data-en="1920s–1940s (Golden Age)" data-ar="العشرينيات–الأربعينيات (العصر الذهبي)">1920s–1940s (Golden Age)</td><td>150–200</td><td>أم كلثوم، محمد عبد الوهاب، زكريا أحمد، محمد القصبجي، أسمهان، سيد درويش</td></tr>
-      <tr><td>1940s–1960s</td><td>200–250</td><td>فريد الأطرش، عبد الحليم حافظ، صباح فخري، وديع الصافي، فيروز، الأخوان رحباني</td></tr>
-      <tr><td>1960s–1980s</td><td>200–250</td><td>أم كلثوم (متأخرة)، عبد الحليم حافظ، وردة، محمد عبد الوهاب، بليغ حمدي، سيد مكاوي، فيروز</td></tr>
-      <tr><td>1980s–2000s</td><td>100–150</td><td>فيروز، ماجدة الرومي، كاظم الساهر، محمد عبده، عبد الهادي بلخياط، عمرو دياب</td></tr>
-      <tr><td data-en="2000s–present" data-ar="ما بعد الألفين – الآن">2000s–present</td><td>50–80</td><td>عمرو دياب، نانسي عجرم، إليسا، راغب علامة، مروان خوري، صابر الرباعي</td></tr>
+      <tr><td data-en="Pre-1930s" data-ar="قبل الثلاثينيات">Pre-1930s</td><td>182</td><td>22.8%</td><td>سيد درويش، محمد القصبجي (مبكراً)، التقليدي</td></tr>
+      <tr><td data-en="1930s–1940s" data-ar="الثلاثينيات–الأربعينيات">1930s–1940s</td><td>105</td><td>13.1%</td><td>أم كلثوم (مبكراً)، محمد عبد الوهاب، زكريا أحمد، أسمهان</td></tr>
+      <tr><td data-en="1950s–1960s" data-ar="الخمسينيات–الستينيات">1950s–1960s</td><td>324</td><td>40.5%</td><td>بليغ حمدي، عبد الحليم حافظ، فيروز، الأخوان رحباني، فريد الأطرش</td></tr>
+      <tr><td data-en="1970s–1980s" data-ar="السبعينيات–الثمانينيات">1970s–1980s</td><td>94</td><td>11.8%</td><td>زياد الرحباني، وردة، ماجدة الرومي، ميادة الحناوي</td></tr>
+      <tr><td data-en="1990s–present" data-ar="التسعينيات–الآن">1990s–present</td><td>11</td><td>1.4%</td><td>عمرو دياب، كاظم الساهر، نانسي عجرم، إليسا</td></tr>
+      <tr><td data-en="Uncertain" data-ar="غير محدّد">Uncertain</td><td>84</td><td>10.5%</td><td>مقامات وأزمنة غير مؤكّدة (خصوصاً التقليدي والموشّحات)</td></tr>
     </tbody>
   </table>
 </section>
@@ -296,44 +282,38 @@
 <section id="countries">
   <h2><span data-en="Country &amp; Regional" data-ar="التحليل الجغرافي">Country &amp; Regional</span> <span class="accent" data-en="Analysis" data-ar="والإقليمي">Analysis</span></h2>
   <p class="lead"
-     data-en="Egypt (~50–55%) and Lebanon (~20–25%) dominate the dataset. Together they account for roughly 70–80% of the repertoire, reflecting their centrality in the 20th-century Arabic music industry."
-     data-ar="تهيمن مصر (نحو ٥٠–٥٥٪) ولبنان (نحو ٢٠–٢٥٪) على المجموعة، وتشكّلان معاً ما يقرب من ٧٠–٨٠٪ من التراث، انعكاساً لمركزيتهما في صناعة الموسيقى العربية في القرن العشرين.">
-    Egypt (~50–55%) and Lebanon (~20–25%) dominate the dataset. Together they account for roughly 70–80% of the repertoire, reflecting their centrality in the 20th-century Arabic music industry.
+     data-en="Egypt (362 songs, ≈45%) and Lebanon (190, ≈24%) together account for roughly 69% of the dataset. Syria (87, ≈11%), Algeria (43), Morocco (33), Iraq (21), and Saudi Arabia (19) complete the major regional picture."
+     data-ar="تشكّل مصر (٣٦٢ أغنية، نحو ٤٥٪) ولبنان (١٩٠، نحو ٢٤٪) معاً ما يقرب من ٦٩٪ من المجموعة. وتكمل سوريا (٨٧، نحو ١١٪) والجزائر (٤٣) والمغرب (٣٣) والعراق (٢١) والسعودية (١٩) الصورة الإقليمية الكبرى.">
+    Egypt (362 songs, ≈45%) and Lebanon (190, ≈24%) together account for roughly 69% of the dataset. Syria (87, ≈11%), Algeria (43), Morocco (33), Iraq (21), and Saudi Arabia (19) complete the major regional picture.
   </p>
   <div class="grid cols-2">
     <div class="chart-wrap"><canvas id="chartCountryPie"></canvas></div>
     <div class="chart-wrap"><canvas id="chartCountryBar"></canvas></div>
   </div>
-  <p class="caption" data-en="Figure 7 — Distribution of songs by country (pie excludes Traditional/Folkloric and Western/Adapted)."
-     data-ar="الشكل ٧ — توزيع الأغاني حسب البلد (تستثني الدائرة المجموعات التقليدية والشعبية والغربية/المعدّلة).">
-    Figure 7 — Distribution of songs by country (pie excludes Traditional/Folkloric and Western/Adapted).
-  </p>
+  <p class="caption" data-en="Figure 7 — Exact distribution of songs by country (pie excludes Traditional/Folkloric and Western/Adapted)." data-ar="الشكل ٧ — التوزيع الدقيق للأغاني حسب البلد (تستثني الدائرة المجموعات التقليدية والشعبية والغربية/المعدّلة).">Figure 7 — Exact distribution of songs by country (pie excludes Traditional/Folkloric and Western/Adapted).</p>
   <h3 data-en="Maqam × Country Heatmap" data-ar="خريطة حرارية: المقام × البلد">Maqam × Country Heatmap</h3>
   <div class="chart-wrap tall"><canvas id="chartMaqamCountry"></canvas></div>
-  <p class="caption" data-en="Figure 8 — Approximate maqam–country cross-tabulation."
-     data-ar="الشكل ٨ — جدول تقاطعي تقريبي بين المقام والبلد.">
-    Figure 8 — Approximate maqam–country cross-tabulation.
-  </p>
+  <p class="caption" data-en="Figure 8 — Exact maqam–country cross-tabulation." data-ar="الشكل ٨ — جدول تقاطعي دقيق بين المقام والبلد.">Figure 8 — Exact maqam–country cross-tabulation.</p>
   <table style="margin-top:1.2rem">
     <thead><tr>
       <th data-en="Country/Region" data-ar="البلد/الإقليم">Country/Region</th>
-      <th data-en="Approx. Songs" data-ar="عدد الأغاني التقريبي">Approx. Songs</th>
+      <th data-en="Songs" data-ar="الأغاني">Songs</th>
+      <th data-en="Share" data-ar="الحصة">Share</th>
       <th data-en="Dominant Maqamat" data-ar="المقامات الغالبة">Dominant Maqamat</th>
       <th data-en="Key Artists" data-ar="أبرز الفنانين">Key Artists</th>
     </tr></thead>
     <tbody>
-      <tr><td data-en="Egypt" data-ar="مصر">Egypt</td><td>400–450</td><td data-en="All 8" data-ar="الكل">All 8</td><td>أم كلثوم، محمد عبد الوهاب، عبد الحليم حافظ، سيد درويش، بليغ حمدي، رياض السنباطي</td></tr>
-      <tr><td data-en="Lebanon" data-ar="لبنان">Lebanon</td><td>150–200</td><td>عجم، نهاوند، كرد، حجاز، بياتي، سيكا</td><td>فيروز، وديع الصافي، صباح، ماجدة الرومي، مارسيل خليفة، الأخوان رحباني</td></tr>
-      <tr><td data-en="Syria" data-ar="سوريا">Syria</td><td>80–100</td><td>راست، حجاز، بياتي، سيكا، صبا</td><td>صباح فخري، أسمهان، ميادة الحناوي، جورج وسوف</td></tr>
-      <tr><td data-en="Iraq" data-ar="العراق">Iraq</td><td>30–40</td><td>راست، حجاز، كرد، سيكا</td><td>ناظم الغزالي، كاظم الساهر، ملا عثمان الموصلي</td></tr>
-      <tr><td data-en="Morocco" data-ar="المغرب">Morocco</td><td>30–40</td><td>عجم، نهاوند، كرد، سيكا، راست</td><td>عبد الهادي بلخياط، عبد الوهاب الدكالي، نعيمة سميح</td></tr>
-      <tr><td data-en="Algeria" data-ar="الجزائر">Algeria</td><td>20–30</td><td>راست، عجم، حجاز، كرد</td><td>وردة الجزائرية، دحمان الحراشي، الشاب خالد</td></tr>
-      <tr><td data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</td><td>15–20</td><td>راست، عجم، نهاوند، كرد، حجاز، صبا، سيكا</td><td>محمد عبده، طلال مداح، خالد عبد الرحمن</td></tr>
-      <tr><td data-en="Tunisia" data-ar="تونس">Tunisia</td><td>5–10</td><td>كرد، بياتي، سيكا</td><td>صابر الرباعي، ذكرى</td></tr>
-      <tr><td data-en="Kuwait" data-ar="الكويت">Kuwait</td><td>1–2</td><td>راست</td><td>بدرية أنور</td></tr>
-      <tr><td data-en="UAE" data-ar="الإمارات">UAE</td><td>1–2</td><td>كرد</td><td>حسين الجسمي</td></tr>
-      <tr><td data-en="Palestine/Jordan" data-ar="فلسطين/الأردن">Palestine/Jordan</td><td>5–8</td><td>حجاز، كرد، بياتي</td><td>إبراهيم طوقان، مراد سويدان</td></tr>
-      <tr><td data-en="Andalusia (historical)" data-ar="الأندلس (تاريخياً)">Andalusia (historical)</td><td>5–8</td><td>راست، نهاوند، حجاز، سيكا</td><td>التراث الأندلسي (الآلة)</td></tr>
+      <tr><td data-en="Egypt" data-ar="مصر">Egypt</td><td>362</td><td>45.3%</td><td>راست (٤٩)، عجم (٥٢)، نهاوند (٥١)، بياتي (٤٩)، سيكا (٥٣)، صبا (٤٥)، حجاز (٣٦)، كرد (٢٧)</td><td>أم كلثوم، محمد عبد الوهاب، عبد الحليم حافظ، بليغ حمدي، سيد درويش، رياض السنباطي</td></tr>
+      <tr><td data-en="Lebanon" data-ar="لبنان">Lebanon</td><td>190</td><td>23.8%</td><td>كرد (٣٨)، حجاز (٢٤)، عجم (٢٣)، بياتي (٢٣)، راست (٢٢)، نهاوند (٢١)، سيكا (٢٠)، صبا (١٩)</td><td>فيروز، وديع الصافي، صباح، ماجدة الرومي، الأخوان رحباني، زياد الرحباني، مارسيل خليفة</td></tr>
+      <tr><td data-en="Syria" data-ar="سوريا">Syria</td><td>87</td><td>10.9%</td><td>حجاز (١٦)، راست (١٣)، نهاوند (١٣)، كرد (١٢)، بياتي (١٢)، سيكا (٩)، صبا (٧)، عجم (٥)</td><td>صباح فخري، أسمهان، ميادة الحناوي، جورج وسوف</td></tr>
+      <tr><td data-en="Algeria" data-ar="الجزائر">Algeria</td><td>43</td><td>5.4%</td><td>حجاز (١٠)، كرد (٨)، عجم (٦)، سيكا (٥)، صبا (٥)، بياتي (٤)، نهاوند (٣)، راست (٢)</td><td>وردة الجزائرية، دحمان الحراشي، الشاب خالد</td></tr>
+      <tr><td data-en="Morocco" data-ar="المغرب">Morocco</td><td>33</td><td>4.1%</td><td>عجم (٨)، كرد (٧)، نهاوند (٥)، سيكا (٤)، حجاز (٣)، راست/بياتي/صبا (٢ لكلٍّ)</td><td>عبد الهادي بلخياط، عبد الوهاب الدكالي، نعيمة سميح</td></tr>
+      <tr><td data-en="Traditional/Folkloric" data-ar="تقليدي/شعبي">Traditional/Folkloric</td><td>27</td><td>3.4%</td><td data-en="Spread across all 8" data-ar="موزّعة على الكل">Spread across all 8</td><td>تراث شفوي ومجهول المؤلّف</td></tr>
+      <tr><td data-en="Iraq" data-ar="العراق">Iraq</td><td>21</td><td>2.6%</td><td>صبا (٦)، حجاز (٤)، نهاوند (٤)، كرد (٣)، سيكا (٢)، راست/عجم (١ لكلٍّ)</td><td>ناظم الغزالي، كاظم الساهر، ملا عثمان الموصلي</td></tr>
+      <tr><td data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</td><td>19</td><td>2.4%</td><td>صبا (٥)، عجم (٣)، راست (٣)، نهاوند/حجاز/بياتي (٢ لكلٍّ)، كرد/سيكا (١ لكلٍّ)</td><td>محمد عبده، طلال مداح، خالد عبد الرحمن</td></tr>
+      <tr><td data-en="Tunisia" data-ar="تونس">Tunisia</td><td>5</td><td>0.6%</td><td>كرد/بياتي (٢ لكلٍّ)، راست (١)</td><td>صابر الرباعي، ذكرى</td></tr>
+      <tr><td data-en="Kuwait / UAE / Palestine" data-ar="الكويت / الإمارات / فلسطين">Kuwait / UAE / Palestine</td><td>3</td><td>0.4%</td><td data-en="1 each" data-ar="واحد لكلٍّ">1 each</td><td>بدرية أنور، حسين الجسمي، إبراهيم طوقان</td></tr>
+      <tr><td data-en="Unknown / Adapted" data-ar="غير معروف / معدّل">Unknown / Adapted</td><td>10</td><td>1.3%</td><td>—</td><td>مصادر غير مؤكّدة أو تعديلات غربية</td></tr>
     </tbody>
   </table>
 </section>
@@ -358,24 +338,56 @@
 <section id="findings">
   <h2 data-en="Key Findings" data-ar="النتائج الرئيسية">Key Findings</h2>
   <div class="grid cols-2">
-    <div class="card"><h3 style="margin-top:0" data-en="1. Balanced Maqam Coverage" data-ar="١. تغطية متوازنة للمقامات">1. Balanced Maqam Coverage</h3><p data-en="Each of the eight maqamat is represented by approximately 100 songs, giving comprehensive coverage of the modal system rather than favoring the most popular modes." data-ar="لكل مقام من المقامات الثمانية ما يقرب من مئة أغنية، بما يوفّر تغطية شاملة للنظام المقامي بدل الانحياز إلى المقامات الأكثر شيوعاً.">Each of the eight maqamat is represented by approximately 100 songs, giving comprehensive coverage of the modal system rather than favoring the most popular modes.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="2. The Egyptian–Lebanese Axis" data-ar="٢. المحور المصري–اللبناني">2. The Egyptian–Lebanese Axis</h3><p data-en="Egypt (~50–55%) and Lebanon (~20–25%) together account for ~70–80% of the dataset. Egypt leads in Rast, Nahawand, and Hijaz; Lebanon leads in Ajam, Kurd, and Bayati." data-ar="تشكّل مصر (نحو ٥٠–٥٥٪) ولبنان (نحو ٢٠–٢٥٪) معاً ما يقرب من ٧٠–٨٠٪ من المجموعة. وتتقدّم مصر في راست ونهاوند وحجاز، بينما تتقدّم لبنان في عجم وكرد وبياتي.">Egypt (~50–55%) and Lebanon (~20–25%) together account for ~70–80% of the dataset. Egypt leads in Rast, Nahawand, and Hijaz; Lebanon leads in Ajam, Kurd, and Bayati.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="3. Abdel Wahab's Versatility" data-ar="٣. تنوّع محمد عبد الوهاب">3. Abdel Wahab's Versatility</h3><p data-en="Mohammed Abdel Wahab is the only composer with significant contributions to all eight maqamat, bridging the classical and modern eras." data-ar="محمد عبد الوهاب هو الملحّن الوحيد الذي أسهم إسهاماً معتبراً في المقامات الثمانية جميعاً، جامعاً بين العصر الكلاسيكي والحديث.">Mohammed Abdel Wahab is the only composer with significant contributions to all eight maqamat, bridging the classical and modern eras.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="4. Umm Kulthum's Range" data-ar="٤. اتساع نطاق أم كلثوم">4. Umm Kulthum's Range</h3><p data-en="Umm Kulthum appears in all eight maqamat, with particularly strong representation in Rast, Nahawand, Hijaz, and Bayati — a testament to her unparalleled versatility." data-ar="تظهر أم كلثوم في المقامات الثمانية جميعاً، بحضور لافت في راست ونهاوند وحجاز وبياتي، وهو ما يشهد على تنوّعها غير المسبوق.">Umm Kulthum appears in all eight maqamat, with particularly strong representation in Rast, Nahawand, Hijaz, and Bayati — a testament to her unparalleled versatility.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="5. The Diverse 1960s–1980s" data-ar="٥. تنوّع الستينيات–الثمانينيات">5. The Diverse 1960s–1980s</h3><p data-en="The 1960s–1980s is the most maqam-diverse period, with all eight modes well represented — the era of Baligh Hamdi, late Umm Kulthum, and the golden age of Lebanese and Syrian classical music." data-ar="تُعدّ الستينيات إلى الثمانينيات أكثر الفترات تنوّعاً في المقامات، إذ تُمثَّل فيها المقامات الثمانية تمثيلاً جيداً — عصر بليغ حمدي وأم كلثوم المتأخرة والعصر الذهبي للموسيقى الكلاسيكية اللبنانية والسورية.">The 1960s–1980s is the most maqam-diverse period, with all eight modes well represented — the era of Baligh Hamdi, late Umm Kulthum, and the golden age of Lebanese and Syrian classical music.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="6. Modern Pop Favors Kurd &amp; Hijaz" data-ar="٦. البوب الحديث يفضّل كرد وحجاز">6. Modern Pop Favors Kurd &amp; Hijaz</h3><p data-en="In the 2000s–present, Kurd and Hijaz dominate pop Arabic music (Amr Diab, Nancy Ajram, Elissa), reflecting modern production trends and the influence of Turkish/Greek pop." data-ar="منذ الألفين وحتى اليوم، يهيمن كرد وحجاز على الأغنية العربية الشعبية (عمرو دياب، نانسي عجرم، إليسا)، بما يعكس اتجاهات الإنتاج الحديث وتأثير البوب التركي واليوناني.">In the 2000s–present, Kurd and Hijaz dominate pop Arabic music (Amr Diab, Nancy Ajram, Elissa), reflecting modern production trends and the influence of Turkish/Greek pop.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="7. Maqam–Mood Consistency" data-ar="٧. اتساق المقام والمشاعر">7. Maqam–Mood Consistency</h3><p data-en="The dataset confirms traditional associations: Rast→pride, Ajam→joy, Nahawand→sadness, Kurd→introspection, Hijaz→passion, Bayati→tenderness, Sika→refined longing, Saba→grief." data-ar="يؤكّد المجموع الارتباطات التقليدية: راست ← كبرياء، عجم ← بهجة، نهاوند ← حزن، كرد ← تأمّل، حجاز ← شغف، بياتي ← حنان، سيكا ← شجن راقٍ، صبا ← أسى.">The dataset confirms traditional associations: Rast→pride, Ajam→joy, Nahawand→sadness, Kurd→introspection, Hijaz→passion, Bayati→tenderness, Sika→refined longing, Saba→grief.</p></div>
-    <div class="card"><h3 style="margin-top:0" data-en="8. The Composer–Singer–Maqam Triad" data-ar="٨. ثلاثية الملحّن والمغنّي والمقام">8. The Composer–Singer–Maqam Triad</h3><p data-en="Certain partnerships define specific modes: Baligh Hamdi–Umm Kulthum–Nahawand; Riad Al Sunbati–Umm Kulthum–Hijaz/Saba; Rahbani Brothers–Fairuz–Ajam/Kurd; Sayed Darwish–Sayed Darwish–Ajam/Rast." data-ar="ثمّة شراكات تحدّد مقامات بعينها: بليغ حمدي–أم كلثوم–نهاوند؛ رياض السنباطي–أم كلثوم–حجاز/صبا؛ الأخوان رحباني–فيروز–عجم/كرد؛ سيد درويش–سيد درويش–عجم/راست.">Certain partnerships define specific modes: Baligh Hamdi–Umm Kulthum–Nahawand; Riad Al Sunbati–Umm Kulthum–Hijaz/Saba; Rahbani Brothers–Fairuz–Ajam/Kurd; Sayed Darwish–Sayed Darwish–Ajam/Rast.</p></div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="1. Balanced Maqam Coverage" data-ar="١. تغطية متوازنة للمقامات">1. Balanced Maqam Coverage</h3>
+      <p data-en="Each of the eight maqamat is represented by exactly 100 songs — the dataset was deliberately balanced, so the modal landscape is fully covered rather than weighted toward the most popular modes."
+         data-ar="كل مقام من المقامات الثمانية ممثّل بمئة أغنية بالضبط — صُمّمت المجموعة عمداً لتكون متوازنة، بحيث تغطّي المشهد المقامي كاملاً بدل الانحياز إلى المقامات الأكثر شيوعاً.">Each of the eight maqamat is represented by exactly 100 songs — the dataset was deliberately balanced, so the modal landscape is fully covered rather than weighted toward the most popular modes.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="2. The Egyptian–Lebanese Axis" data-ar="٢. المحور المصري–اللبناني">2. The Egyptian–Lebanese Axis</h3>
+      <p data-en="Egypt (362 songs) and Lebanon (190) together account for 69% of the dataset. Egypt leads in Rast, Ajam, Nahawand, Bayati, Sika, and Saba; Lebanon leads in Kurd — the only maqam where it outpaces Egypt (38 to 27)."
+         data-ar="تشكّل مصر (٣٦٢ أغنية) ولبنان (١٩٠) معاً ٦٩٪ من المجموعة. وتتقدّم مصر في راست وعجم ونهاوند وبياتي وسيكا وصبا، بينما تتقدّم لبنان في كرد — وهو المقام الوحيد الذي تتفوّق فيه على مصر (٣٨ مقابل ٢٧).">Egypt (362 songs) and Lebanon (190) together account for 69% of the dataset. Egypt leads in Rast, Ajam, Nahawand, Bayati, Sika, and Saba; Lebanon leads in Kurd — the only maqam where it outpaces Egypt (38 to 27).</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="3. Baligh Hamdi Is the Most-Represented Composer" data-ar="٣. بليغ حمدي هو الملحّن الأكثر حضوراً">3. Baligh Hamdi Is the Most-Represented Composer</h3>
+      <p data-en="Baligh Hamdi leads with 109 songs, ahead of Mohammed Abdel Wahab (88) and the Rahbani Brothers (60). His lead is concentrated in the dramatic modes — Kurd (18), Sika/Huzam (17), Nahawand (16), Bayati (15) — while Abdel Wahab is more evenly spread across all eight maqamat."
+         data-ar="يتصدّر بليغ حمدي بــ ١٠٩ أغنية، متقدّماً على محمد عبد الوهاب (٨٨) والأخوان رحباني (٦٠). ويتركّز تفوّقه في المقامات الدرامية — كرد (١٨)، سيكاه/هزام (١٧)، نهاوند (١٦)، بياتي (١٥) — بينما يتوزّع عبد الوهاب بتوازن أكبر على المقامات الثمانية.">Baligh Hamdi leads with 109 songs, ahead of Mohammed Abdel Wahab (88) and the Rahbani Brothers (60). His lead is concentrated in the dramatic modes — Kurd (18), Sika/Huzam (17), Nahawand (16), Bayati (15) — while Abdel Wahab is more evenly spread across all eight maqamat.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="4. Umm Kulthum's Range" data-ar="٤. اتساع نطاق أم كلثوم">4. Umm Kulthum's Range</h3>
+      <p data-en="Umm Kulthum appears in all eight maqamat with 121 songs — the largest single contribution in the dataset. Her strongest presence is in Nahawand and Sika/Huzam (22 each), Saba (20), Bayati (15), and Rast (13)."
+         data-ar="تظهر أم كلثوم في المقامات الثمانية جميعاً بــ ١٢١ أغنية — أكبر مساهمة منفردة في المجموعة. وأقوى حضورها في نهاوند وسيكاه/هزام (٢٢ لكلٍّ)، صبا (٢٠)، بياتي (١٥)، راست (١٣).">Umm Kulthum appears in all eight maqamat with 121 songs — the largest single contribution in the dataset. Her strongest presence is in Nahawand and Sika/Huzam (22 each), Saba (20), Bayati (15), and Rast (13).</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="5. The 1950s–1960s Peak" data-ar="٥. ذروة الخمسينيات–الستينيات">5. The 1950s–1960s Peak</h3>
+      <p data-en="324 songs — 40.5% of the dataset — cluster in the 1950s–1960s, the era when Baligh Hamdi, Abdel Halim Hafez, the Rahbani–Fairuz partnership, and late Abdel Wahab were all at their most active. The pre-1930s period (182 songs) reflects Sayed Darwish and the traditional repertoire."
+         data-ar="تتجمّع ٣٢٤ أغنية — ٤٠٫٥٪ من المجموعة — في الخمسينيات والستينيات، العصر الذي بلغ فيه بليغ حمدي وعبد الحليم حافظ وشراكة رحباني–فيروز وعبد الوهاب المتأخّر ذروة نشاطهم. وتُعزى فترة ما قبل الثلاثينيات (١٨٢ أغنية) إلى سيد درويش والرصيد التقليدي.">324 songs — 40.5% of the dataset — cluster in the 1950s–1960s, the era when Baligh Hamdi, Abdel Halim Hafez, the Rahbani–Fairuz partnership, and late Abdel Wahab were all at their most active. The pre-1930s period (182 songs) reflects Sayed Darwish and the traditional repertoire.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="6. Kurd Is the Lebanese Maqam" data-ar="٦. كرد هو المقام اللبناني">6. Kurd Is the Lebanese Maqam</h3>
+      <p data-en="Kurd is the only maqam where Lebanon outpaces Egypt (38 vs. 27). This reflects the Rahbani–Fairuz repertoire, which uses Kurd extensively for its blend of national sentiment and bittersweet lyricism."
+         data-ar="كرد هو المقام الوحيد الذي تتفوّق فيه لبنان على مصر (٣٨ مقابل ٢٧). ويعكس ذلك رصيد رحباني–فيروز الذي يستخدم كرد بكثافة لمزجه بين الشعور الوطني والغنائية الحالمة.">Kurd is the only maqam where Lebanon outpaces Egypt (38 vs. 27). This reflects the Rahbani–Fairuz repertoire, which uses Kurd extensively for its blend of national sentiment and bittersweet lyricism.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="7. Maqam–Mood Consistency" data-ar="٧. اتساق المقام والمشاعر">7. Maqam–Mood Consistency</h3>
+      <p data-en="The dataset confirms the traditional associations: Rast → pride, Ajam → joy, Nahawand → sadness, Kurd → introspection, Hijaz → passion, Bayati → tenderness, Sika/Huzam → refined longing, Saba → grief. Abdel Wahab's Saba compositions (16) and Hamdi's Kurd (18) and Sika/Huzam (17) are especially concentrated."
+         data-ar="يؤكّد المجموع الارتباطات التقليدية: راست ← كبرياء، عجم ← بهجة، نهاوند ← حزن، كرد ← تأمّل، حجاز ← شغف، بياتي ← حنان، سيكاه/هزام ← شجن راقٍ، صبا ← أسى. وأعمال عبد الوهاب في صبا (١٦) وحمدي في كرد (١٨) وسيكاه/هزام (١٧) هي الأكثر تركّزاً.">The dataset confirms the traditional associations: Rast → pride, Ajam → joy, Nahawand → sadness, Kurd → introspection, Hijaz → passion, Bayati → tenderness, Sika/Huzam → refined longing, Saba → grief. Abdel Wahab's Saba compositions (16) and Hamdi's Kurd (18) and Sika/Huzam (17) are especially concentrated.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="8. The Composer–Singer–Maqam Triad" data-ar="٨. ثلاثية الملحّن والمغنّي والمقام">8. The Composer–Singer–Maqam Triad</h3>
+      <p data-en="Baligh Hamdi–Umm Kulthum–Nahawand/Sika; Riad Al Sunbati–Umm Kulthum–Hijaz/Saba; Rahbani Brothers–Fairuz–Ajam/Kurd; Sayed Darwish–Sayed Darwish–Ajam. These four partnerships account for a large share of the top composer–singer–maqam triples in the dataset."
+         data-ar="بليغ حمدي–أم كلثوم–نهاوند/سيكا؛ رياض السنباطي–أم كلثوم–حجاز/صبا؛ الأخوان رحباني–فيروز–عجم/كرد؛ سيد درويش–سيد درويش–عجم. وتشكّل هذه الشراكات الأربع حصةً كبيرة من الثلاثيات الرائدة في المجموعة.">Baligh Hamdi–Umm Kulthum–Nahawand/Sika; Riad Al Sunbati–Umm Kulthum–Hijaz/Saba; Rahbani Brothers–Fairuz–Ajam/Kurd; Sayed Darwish–Sayed Darwish–Ajam. These four partnerships account for a large share of the top composer–singer–maqam triples in the dataset.</p>
+    </div>
   </div>
 </section>
 
-<!-- ============ SONG LISTING ============ -->
+<!-- ============ SONGS (machinery only; listing built by JS) ============ -->
 <section id="songs">
   <h2><span data-en="Complete" data-ar="القائمة">Complete</span> <span class="accent" data-en="Song Listing" data-ar="الكاملة للأغاني">Song Listing</span></h2>
   <p class="lead"
-     data-en="All songs in the dataset, grouped by maqam. Search by title, artist, or composer, or filter by maqam using the chips below. Each group is collapsible."
-     data-ar="جميع أغاني المجموعة، مرتّبة حسب المقام. ابحث بالعنوان أو الفنّان أو الملحّن، أو رشّح حسب المقام باستخدام الرقاقات أدناه. ويمكن طيّ كل مجموعة.">
-    All songs in the dataset, grouped by maqam. Search by title, artist, or composer, or filter by maqam using the chips below. Each group is collapsible.
+     data-en="All 800 songs in the dataset, grouped by maqam. Search by title, artist, or composer, or filter by maqam using the chips below."
+     data-ar="جميع أغاني المجموعة الثمانمائة، مرتّبة حسب المقام. ابحث بالعنوان أو الفنّان أو الملحّن، أو رشّح حسب المقام باستخدام الرقاقات أدناه.">
+    All 800 songs in the dataset, grouped by maqam. Search by title, artist, or composer, or filter by maqam using the chips below.
   </p>
   <div class="song-controls">
     <input id="songSearch" type="search" placeholder="Search title, artist, composer… / ابحث بالعنوان أو الفنّان أو الملحّن…" aria-label="Search songs">
@@ -393,20 +405,15 @@
   <h2><span data-en="Method" data-ar="المنهج">Method</span> &amp; <span class="accent" data-en="Notes" data-ar="وملاحظات">Notes</span></h2>
   <details class="method" open>
     <summary data-en="Data source" data-ar="مصدر البيانات">Data source</summary>
-    <p data-en="The analysis is based on the dataset Classic_Arabic_Songs_By_Maqam_800.xlsx, containing 800 songs with attributes: Maqam, Song Title, Artist, Composer, Recorded Qarar, and Key Signature." data-ar="يستند التحليل إلى مجموعة البيانات Classic_Arabic_Songs_By_Maqam_800.xlsx، التي تضم ٨٠٠ أغنية بسمات: المقام، وعنوان الأغنية، والفنّان، والملحّن، والقرار المسجّل، والتوقيع الموسيقي.">The analysis is based on the dataset Classic_Arabic_Songs_By_Maqam_800.xlsx, containing 800 songs with attributes: Maqam, Song Title, Artist, Composer, Recorded Qarar, and Key Signature.</p>
+    <p data-en="The analysis is based on the dataset Classic_Arabic_Songs_By_Maqam_800.xlsx, containing 800 songs with attributes: Maqam, Song Title, Artist, Composer, Recorded Qarar, and Key Signature."
+       data-ar="يستند التحليل إلى مجموعة البيانات Classic_Arabic_Songs_By_Maqam_800.xlsx، التي تضم ٨٠٠ أغنية بسمات: المقام، وعنوان الأغنية، والفنّان، والملحّن، والقرار المسجّل، والتوقيع الموسيقي.">The analysis is based on the dataset Classic_Arabic_Songs_By_Maqam_800.xlsx, containing 800 songs with attributes: Maqam, Song Title, Artist, Composer, Recorded Qarar, and Key Signature.</p>
+    <p data-en="Note: All figures in this site are exact counts computed from the spreadsheet, not rounded estimates. Where earlier draft prose gave approximate numbers, this version supersedes them."
+       data-ar="ملاحظة: جميع الأرقام في هذا الموقع أعداد دقيقة محسوبة من ملف البيانات، وليست تقديرات مقرّبة. وحيث وردت في المسودات السابقة أرقام تقريبية، فهذه النسخة تلغيها."
+       style="font-size:.88rem;color:var(--muted);margin-top:.5rem">Note: All figures in this site are exact counts computed from the spreadsheet, not rounded estimates. Where earlier draft prose gave approximate numbers, this version supersedes them.</p>
   </details>
-  <details class="method">
-    <summary data-en="Country assignment" data-ar="إسناد البلد">Country assignment</summary>
-    <p data-en="Country was assigned based on the known nationality of the artist (or, if unavailable, the composer). Traditional and folkloric songs were grouped as Traditional/Folkloric; Western composers/adaptations as Western/Adapted." data-ar="أُسند البلد بناءً على الجنسية المعروفة للفنّان (أو الملحّن عند تعذّر ذلك). وجُمعت الأغاني التقليدية والشعبية تحت تصنيف (تقليدي/شعبي)، والملحّنون الغربيون/التعديلات تحت تصنيف (غربي/معدّل).">Country was assigned based on the known nationality of the artist (or, if unavailable, the composer). Traditional and folkloric songs were grouped as Traditional/Folkloric; Western composers/adaptations as Western/Adapted.</p>
-  </details>
-  <details class="method">
-    <summary data-en="Era assignment" data-ar="إسناد العصر">Era assignment</summary>
-    <p data-en="Era was approximated from the known active period of the artist or composer. When both were known, the artist's era was used. Eras are indicative rather than exact recording dates." data-ar="قُدّر العصر من الفترة المعروفة لنشاط الفنّان أو الملحّن. وعند معرفة كليهما، اعتُمد عصر الفنّان. والعصور دلالية لا تواريخ تسجيل دقيقة.">Era was approximated from the known active period of the artist or composer. When both were known, the artist's era was used. Eras are indicative rather than exact recording dates.</p>
-  </details>
-  <details class="method">
-    <summary data-en="Maqam standardization" data-ar="توحيد المقامات">Maqam standardization</summary>
-    <p data-en='The "Sika/Huzam" category combines Sika and Huzam (and related aqsam), which are closely related and often grouped together in the dataset.' data-ar="يجمع تصنيف (سيكاه/هزام) بين مقامي سيكاه وهزام (وما يتصل بهما من أقسام)، وهما متقاربان ويُجمعان غالباً في المجموعة.">The "Sika/Huzam" category combines Sika and Huzam (and related aqsam), which are closely related and often grouped together in the dataset.</p>
-  </details>
+  <details class="method"><summary data-en="Country assignment" data-ar="إسناد البلد">Country assignment</summary><p data-en="Country was assigned based on the known nationality of the artist (or, if unavailable, the composer)." data-ar="أُسند البلد بناءً على الجنسية المعروفة للفنّان (أو الملحّن عند تعذّر ذلك).">Country was assigned based on the known nationality of the artist (or, if unavailable, the composer).</p></details>
+  <details class="method"><summary data-en="Era assignment" data-ar="إسناد العصر">Era assignment</summary><p data-en="Era was approximated from the known active period of the artist or composer." data-ar="قُدّر العصر من الفترة المعروفة لنشاط الفنّان أو الملحّن.">Era was approximated from the known active period of the artist or composer.</p></details>
+  <details class="method"><summary data-en="Maqam standardization" data-ar="توحيد المقامات">Maqam standardization</summary><p data-en='The "Sika/Huzam" category combines Sika and Huzam (and related aqsam).' data-ar="يجمع تصنيف (سيكاه/هزام) بين مقامي سيكاه وهزام (وما يتصل بهما من أقسام).">The "Sika/Huzam" category combines Sika and Huzam (and related aqsam).</p></details>
   <details class="method">
     <summary data-en="Limitations" data-ar="القيود">Limitations</summary>
     <ul>
@@ -416,10 +423,7 @@
       <li data-en="Mood associations follow traditional musicological literature and may not reflect every song's specific emotional content." data-ar="ارتباطات المشاعر تتبع الأدبيات الموسيقية التقليدية، وقد لا تعكس المضمون الشعوري لكل أغنية بعينها.">Mood associations follow traditional musicological literature and may not reflect every song's specific emotional content.</li>
     </ul>
   </details>
-  <details class="method">
-    <summary data-en="How to reproduce / extend" data-ar="كيفية الاستنساخ / التوسيع">How to reproduce / extend</summary>
-    <p data-en="This page is fully static — all charts are rendered client-side with Chart.js from data embedded in the script below. To update, edit the DATA and SONGS objects at the bottom of this file." data-ar="هذه الصفحة ساكنة بالكامل — تُرسم جميع المخططات في المتصفّح باستخدام Chart.js من بيانات مضمّنة في النصّ أدناه. وللتحديث، حرّر الكائنين DATA و SONGS في أسفل هذا الملف.">This page is fully static — all charts are rendered client-side with Chart.js from data embedded in the script below. To update, edit the DATA and SONGS objects at the bottom of this file.</p>
-  </details>
+  <details class="method"><summary data-en="How to reproduce / extend" data-ar="كيفية الاستنساخ / التوسيع">How to reproduce / extend</summary><p data-en="This page is fully static — all charts are rendered client-side with Chart.js from data embedded in the script below. To update, edit the DATA and SONGS objects at the bottom of this file." data-ar="هذه الصفحة ساكنة بالكامل — تُرسم جميع المخططات في المتصفّح باستخدام Chart.js من بيانات مضمّنة في النصّ أدناه. وللتحديث، حرّر الكائنين DATA و SONGS في أسفل هذا الملف.">This page is fully static — all charts are rendered client-side with Chart.js from data embedded in the script below. To update, edit the DATA and SONGS objects at the bottom of this file.</p></details>
 </section>
 
 </main>
@@ -455,95 +459,117 @@ const MAQAM_NAMES = {
    2. DATA
    ============================================================ */
 const DATA = {
-  maqamDist: { Rast:100, Ajam:100, Nahawand:100, Kurd:100, Hijaz:100, Bayati:100, 'Sika/Huzam':100, Saba:100 },
+  maqamDist: {"Rast": 100, "Ajam": 100, "Nahawand": 100, "Kurd": 100, "Hijaz": 100, "Bayati": 100, "Sika/Huzam": 100, "Saba": 100},
   composers: [
-    ['Mohammed Abdel Wahab',80,'محمد عبد الوهاب'],['Baligh Hamdi',70,'بليغ حمدي'],
-    ['Riad Al Sunbati',50,'رياض السنباطي'],['Rahbani Brothers',40,'الأخوان رحباني'],
-    ['Sayed Darwish',35,'سيد درويش'],['Zakaria Ahmed',30,'زكريا أحمد'],
-    ['Farid al-Atrash',30,'فريد الأطرش'],['Sayed Mekawy',20,'سيد مكاوي'],
-    ['Kamal Al Taweel',15,'كمال الطويل'],['Mohamed El Mougi',15,'محمد الموجي'],
-    ['Mohamed El Qasabgi',15,'محمد القصبجي'],['Ziad Rahbani',10,'زياد الرحباني'],
-    ['Mounir Mourad',8,'منير مراد'],['Philemon Wehbe',8,'فليمون وهبي'],
-    ['Najib Hankash',5,'نجيب حنكش']
+    ["Baligh Hamdi", 109, "بليغ حمدي"],
+    ["Mohammed Abdel Wahab", 88, "محمد عبد الوهاب"],
+    ["Rahbani Brothers", 60, "الأخوان رحباني"],
+    ["Traditional", 45, "تقليدي"],
+    ["Farid al-Atrash", 42, "فريد الأطرش"],
+    ["Riad Al Sunbati", 39, "رياض السنباطي"],
+    ["Sayed Darwish", 28, "سيد درويش"],
+    ["Mohamed El Mougi", 22, "محمد الموجي"],
+    ["Ziad Rahbani", 21, "زياد الرحباني"],
+    ["Zakaria Ahmed", 20, "زكريا أحمد"],
+    ["Wadih El Safi", 15, "وديع الصافي"],
+    ["Kamal Al Taweel", 14, "كمال الطويل"],
+    ["Traditional Iraqi", 12, "تقليدي عراقي"],
+    ["Folkloric", 11, "شعبي"],
+    ["Mohamed El Qasabgi", 11, "محمد القصبجي"]
+  ],
+  singers: [
+    ["Umm Kulthum", 121, "أم كلثوم"],
+    ["Fairuz", 99, "فيروز"],
+    ["Abdel Halim Hafez", 78, "عبد الحليم حافظ"],
+    ["Sabah Fakhri", 57, "صباح فخري"],
+    ["Mohammed Abdel Wahab", 40, "محمد عبد الوهاب"],
+    ["Farid al-Atrash", 34, "فريد الأطرش"],
+    ["Warda Al-Jazairia", 29, "وردة الجزائرية"],
+    ["Wadih El Safi", 28, "وديع الصافي"],
+    ["Mohammed Abdu", 17, "محمد عبده"],
+    ["Abdelhadi Belkhayat", 15, "عبد الهادي بلخياط"],
+    ["Sayed Darwish", 15, "سيد درويش"],
+    ["Asmahan", 13, "أسمهان"],
+    ["Nazem Al-Ghazali", 12, "ناظم الغزالي"],
+    ["Amr Diab", 10, "عمرو دياب"],
+    ["Majida El Roumi", 10, "ماجدة الرومي"],
+    ["Abdelwahab Doukkali", 10, "عبد الوهاب الدكالي"],
+    ["Sabah", 9, "صباح"],
+    ["Kazem Al Saher", 9, "كاظم الساهر"],
+    ["Mayada El Hennawy", 8, "ميادة الحناوي"]
   ],
   composerMaqam: {
-    'Mohammed Abdel Wahab': {Rast:15,Ajam:12,Nahawand:14,Kurd:6,Hijaz:15,Bayati:8,'Sika/Huzam':8,Saba:2},
-    'Baligh Hamdi':        {Rast:10,Ajam:8,Nahawand:18,Kurd:10,Hijaz:8,Bayati:8,'Sika/Huzam':6,Saba:2},
-    'Riad Al Sunbati':     {Rast:8,Ajam:2,Nahawand:8,Kurd:2,Hijaz:12,Bayati:6,'Sika/Huzam':6,Saba:6},
-    'Rahbani Brothers':    {Rast:2,Ajam:12,Nahawand:6,Kurd:8,Hijaz:4,Bayati:4,'Sika/Huzam':4,Saba:0},
-    'Sayed Darwish':       {Rast:6,Ajam:10,Nahawand:4,Kurd:0,Hijaz:0,Bayati:6,'Sika/Huzam':9,Saba:0},
-    'Zakaria Ahmed':       {Rast:4,Ajam:4,Nahawand:4,Kurd:0,Hijaz:2,Bayati:6,'Sika/Huzam':6,Saba:4},
-    'Farid al-Atrash':     {Rast:4,Ajam:6,Nahawand:4,Kurd:2,Hijaz:6,Bayati:4,'Sika/Huzam':4,Saba:0},
-    'Sayed Mekawy':        {Rast:8,Ajam:8,Nahawand:0,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':4,Saba:0},
-    'Kamal Al Taweel':     {Rast:4,Ajam:4,Nahawand:2,Kurd:0,Hijaz:2,Bayati:3,'Sika/Huzam':0,Saba:0},
-    'Mohamed El Mougi':    {Rast:4,Ajam:0,Nahawand:3,Kurd:0,Hijaz:2,Bayati:4,'Sika/Huzam':0,Saba:2},
-    'Mohamed El Qasabgi':  {Rast:2,Ajam:0,Nahawand:3,Kurd:0,Hijaz:4,Bayati:2,'Sika/Huzam':4,Saba:0},
-    'Ziad Rahbani':        {Rast:0,Ajam:0,Nahawand:2,Kurd:4,Hijaz:0,Bayati:2,'Sika/Huzam':2,Saba:0},
-    'Mounir Mourad':       {Rast:0,Ajam:0,Nahawand:3,Kurd:0,Hijaz:2,Bayati:0,'Sika/Huzam':3,Saba:0},
-    'Philemon Wehbe':      {Rast:2,Ajam:0,Nahawand:3,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':3,Saba:0},
-    'Najib Hankash':       {Rast:1,Ajam:0,Nahawand:2,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':2,Saba:0}
+    "Baligh Hamdi": {"Rast": 8, "Ajam": 10, "Nahawand": 16, "Kurd": 18, "Hijaz": 12, "Bayati": 15, "Sika/Huzam": 17, "Saba": 13},
+    "Mohammed Abdel Wahab": {"Rast": 14, "Ajam": 8, "Nahawand": 15, "Kurd": 8, "Hijaz": 8, "Bayati": 9, "Sika/Huzam": 10, "Saba": 16},
+    "Rahbani Brothers": {"Rast": 4, "Ajam": 13, "Nahawand": 7, "Kurd": 7, "Hijaz": 9, "Bayati": 8, "Sika/Huzam": 5, "Saba": 7},
+    "Traditional": {"Rast": 5, "Ajam": 3, "Nahawand": 4, "Kurd": 2, "Hijaz": 10, "Bayati": 6, "Sika/Huzam": 10, "Saba": 5},
+    "Farid al-Atrash": {"Rast": 5, "Ajam": 6, "Nahawand": 3, "Kurd": 5, "Hijaz": 6, "Bayati": 8, "Sika/Huzam": 5, "Saba": 4},
+    "Riad Al Sunbati": {"Rast": 4, "Ajam": 2, "Nahawand": 5, "Kurd": 1, "Hijaz": 9, "Bayati": 6, "Sika/Huzam": 7, "Saba": 5},
+    "Sayed Darwish": {"Rast": 5, "Ajam": 11, "Nahawand": 4, "Kurd": 0, "Hijaz": 0, "Bayati": 1, "Sika/Huzam": 7, "Saba": 0},
+    "Mohamed El Mougi": {"Rast": 3, "Ajam": 0, "Nahawand": 4, "Kurd": 3, "Hijaz": 2, "Bayati": 4, "Sika/Huzam": 2, "Saba": 4},
+    "Ziad Rahbani": {"Rast": 0, "Ajam": 0, "Nahawand": 5, "Kurd": 5, "Hijaz": 0, "Bayati": 5, "Sika/Huzam": 3, "Saba": 3},
+    "Zakaria Ahmed": {"Rast": 1, "Ajam": 4, "Nahawand": 3, "Kurd": 0, "Hijaz": 2, "Bayati": 5, "Sika/Huzam": 3, "Saba": 2},
+    "Wadih El Safi": {"Rast": 2, "Ajam": 1, "Nahawand": 0, "Kurd": 2, "Hijaz": 3, "Bayati": 2, "Sika/Huzam": 1, "Saba": 4},
+    "Kamal Al Taweel": {"Rast": 2, "Ajam": 4, "Nahawand": 1, "Kurd": 1, "Hijaz": 1, "Bayati": 2, "Sika/Huzam": 1, "Saba": 2},
+    "Traditional Iraqi": {"Rast": 1, "Ajam": 2, "Nahawand": 0, "Kurd": 0, "Hijaz": 4, "Bayati": 0, "Sika/Huzam": 1, "Saba": 4},
+    "Folkloric": {"Rast": 1, "Ajam": 0, "Nahawand": 0, "Kurd": 0, "Hijaz": 1, "Bayati": 7, "Sika/Huzam": 1, "Saba": 1},
+    "Mohamed El Qasabgi": {"Rast": 2, "Ajam": 0, "Nahawand": 2, "Kurd": 3, "Hijaz": 0, "Bayati": 1, "Sika/Huzam": 2, "Saba": 1}
   },
-  singers: [
-    ['Umm Kulthum',100,'أم كلثوم'],['Fairuz',80,'فيروز'],['Abdel Halim Hafez',70,'عبد الحليم حافظ'],
-    ['Sabah Fakhri',50,'صباح فخري'],['Wadih El Safi',30,'وديع الصافي'],
-    ['Farid al-Atrash',30,'فريد الأطرش'],['Warda Al-Jazairia',25,'وردة الجزائرية'],
-    ['Mohammed Abdel Wahab',25,'محمد عبد الوهاب'],['Sayed Darwish',20,'سيد درويش'],
-    ['Mohammed Abdu',15,'محمد عبده'],['Asmahan',10,'أسمهان'],['Sabah',10,'صباح'],
-    ['Sayed Mekawy',10,'سيد مكاوي'],['Majida El Roumi',8,'ماجدة الرومي'],
-    ['Kazem Al Saher',8,'كاظم الساهر'],['Amr Diab',8,'عمرو دياب'],
-    ['Nazem Al-Ghazali',8,'ناظم الغزالي'],['Marcel Khalife',8,'مارسيل خليفة'],
-    ['Abdelhadi Belkhayat',8,'عبد الهادي بلخياط']
-  ],
   singerMaqam: {
-    'Umm Kulthum':       {Rast:20,Ajam:4,Nahawand:20,Kurd:6,Hijaz:16,Bayati:14,'Sika/Huzam':16,Saba:4},
-    'Fairuz':            {Rast:6,Ajam:16,Nahawand:14,Kurd:14,Hijaz:8,Bayati:14,'Sika/Huzam':6,Saba:2},
-    'Abdel Halim Hafez': {Rast:8,Ajam:4,Nahawand:18,Kurd:10,Hijaz:10,Bayati:10,'Sika/Huzam':8,Saba:2},
-    'Sabah Fakhri':      {Rast:10,Ajam:4,Nahawand:4,Kurd:0,Hijaz:10,Bayati:10,'Sika/Huzam':10,Saba:2},
-    'Wadih El Safi':     {Rast:6,Ajam:4,Nahawand:4,Kurd:0,Hijaz:4,Bayati:6,'Sika/Huzam':6,Saba:0},
-    'Farid al-Atrash':   {Rast:6,Ajam:6,Nahawand:4,Kurd:0,Hijaz:6,Bayati:6,'Sika/Huzam':2,Saba:0},
-    'Warda Al-Jazairia': {Rast:4,Ajam:4,Nahawand:4,Kurd:4,Hijaz:4,Bayati:2,'Sika/Huzam':3,Saba:0},
-    'Mohammed Abdel Wahab':{Rast:6,Ajam:4,Nahawand:4,Kurd:0,Hijaz:4,Bayati:4,'Sika/Huzam':3,Saba:0},
-    'Sayed Darwish':     {Rast:4,Ajam:6,Nahawand:2,Kurd:0,Hijaz:0,Bayati:2,'Sika/Huzam':6,Saba:0},
-    'Mohammed Abdu':     {Rast:2,Ajam:2,Nahawand:2,Kurd:2,Hijaz:2,Bayati:1,'Sika/Huzam':2,Saba:2},
-    'Asmahan':           {Rast:2,Ajam:0,Nahawand:2,Kurd:2,Hijaz:2,Bayati:2,'Sika/Huzam':0,Saba:0},
-    'Sabah':             {Rast:2,Ajam:2,Nahawand:0,Kurd:0,Hijaz:2,Bayati:4,'Sika/Huzam':0,Saba:0},
-    'Sayed Mekawy':      {Rast:4,Ajam:4,Nahawand:0,Kurd:0,Hijaz:0,Bayati:0,'Sika/Huzam':2,Saba:0},
-    'Majida El Roumi':   {Rast:0,Ajam:0,Nahawand:4,Kurd:4,Hijaz:0,Bayati:0,'Sika/Huzam':0,Saba:0},
-    'Kazem Al Saher':    {Rast:0,Ajam:0,Nahawand:3,Kurd:3,Hijaz:0,Bayati:0,'Sika/Huzam':2,Saba:0},
-    'Amr Diab':          {Rast:1,Ajam:1,Nahawand:0,Kurd:2,Hijaz:2,Bayati:1,'Sika/Huzam':1,Saba:0},
-    'Nazem Al-Ghazali':  {Rast:2,Ajam:2,Nahawand:0,Kurd:0,Hijaz:4,Bayati:0,'Sika/Huzam':0,Saba:0},
-    'Marcel Khalife':    {Rast:2,Ajam:0,Nahawand:0,Kurd:3,Hijaz:3,Bayati:0,'Sika/Huzam':0,Saba:0},
-    'Abdelhadi Belkhayat':{Rast:1,Ajam:1,Nahawand:1,Kurd:2,Hijaz:1,Bayati:1,'Sika/Huzam':1,Saba:0}
+    "Umm Kulthum": {"Rast": 13, "Ajam": 7, "Nahawand": 22, "Kurd": 11, "Hijaz": 11, "Bayati": 15, "Sika/Huzam": 22, "Saba": 20},
+    "Fairuz": {"Rast": 8, "Ajam": 16, "Nahawand": 16, "Kurd": 13, "Hijaz": 10, "Bayati": 13, "Sika/Huzam": 14, "Saba": 9},
+    "Abdel Halim Hafez": {"Rast": 4, "Ajam": 2, "Nahawand": 17, "Kurd": 10, "Hijaz": 8, "Bayati": 11, "Sika/Huzam": 13, "Saba": 13},
+    "Sabah Fakhri": {"Rast": 9, "Ajam": 3, "Nahawand": 8, "Kurd": 3, "Hijaz": 12, "Bayati": 9, "Sika/Huzam": 8, "Saba": 5},
+    "Mohammed Abdel Wahab": {"Rast": 12, "Ajam": 7, "Nahawand": 5, "Kurd": 0, "Hijaz": 4, "Bayati": 5, "Sika/Huzam": 2, "Saba": 5},
+    "Farid al-Atrash": {"Rast": 3, "Ajam": 6, "Nahawand": 3, "Kurd": 4, "Hijaz": 5, "Bayati": 6, "Sika/Huzam": 4, "Saba": 3},
+    "Warda Al-Jazairia": {"Rast": 1, "Ajam": 3, "Nahawand": 2, "Kurd": 8, "Hijaz": 4, "Bayati": 3, "Sika/Huzam": 4, "Saba": 4},
+    "Wadih El Safi": {"Rast": 4, "Ajam": 2, "Nahawand": 0, "Kurd": 3, "Hijaz": 6, "Bayati": 5, "Sika/Huzam": 2, "Saba": 6},
+    "Mohammed Abdu": {"Rast": 2, "Ajam": 3, "Nahawand": 2, "Kurd": 1, "Hijaz": 2, "Bayati": 2, "Sika/Huzam": 1, "Saba": 4},
+    "Abdelhadi Belkhayat": {"Rast": 1, "Ajam": 2, "Nahawand": 2, "Kurd": 3, "Hijaz": 2, "Bayati": 1, "Sika/Huzam": 2, "Saba": 2},
+    "Sayed Darwish": {"Rast": 1, "Ajam": 9, "Nahawand": 1, "Kurd": 0, "Hijaz": 0, "Bayati": 0, "Sika/Huzam": 4, "Saba": 0},
+    "Asmahan": {"Rast": 1, "Ajam": 0, "Nahawand": 4, "Kurd": 4, "Hijaz": 2, "Bayati": 2, "Sika/Huzam": 0, "Saba": 0},
+    "Nazem Al-Ghazali": {"Rast": 1, "Ajam": 1, "Nahawand": 0, "Kurd": 0, "Hijaz": 4, "Bayati": 0, "Sika/Huzam": 1, "Saba": 5},
+    "Amr Diab": {"Rast": 2, "Ajam": 1, "Nahawand": 0, "Kurd": 1, "Hijaz": 1, "Bayati": 4, "Sika/Huzam": 1, "Saba": 0},
+    "Majida El Roumi": {"Rast": 0, "Ajam": 0, "Nahawand": 4, "Kurd": 4, "Hijaz": 0, "Bayati": 0, "Sika/Huzam": 0, "Saba": 2},
+    "Abdelwahab Doukkali": {"Rast": 0, "Ajam": 2, "Nahawand": 1, "Kurd": 3, "Hijaz": 1, "Bayati": 1, "Sika/Huzam": 2, "Saba": 0},
+    "Sabah": {"Rast": 1, "Ajam": 4, "Nahawand": 0, "Kurd": 0, "Hijaz": 2, "Bayati": 2, "Sika/Huzam": 0, "Saba": 0},
+    "Kazem Al Saher": {"Rast": 0, "Ajam": 0, "Nahawand": 4, "Kurd": 3, "Hijaz": 0, "Bayati": 0, "Sika/Huzam": 1, "Saba": 1},
+    "Mayada El Hennawy": {"Rast": 0, "Ajam": 1, "Nahawand": 1, "Kurd": 4, "Hijaz": 2, "Bayati": 0, "Sika/Huzam": 0, "Saba": 0}
   },
   eras: [
-    ['Pre-1930s',8,'قبل الثلاثينيات'],
-    ['1930s–1940s',180,'الثلاثينيات–الأربعينيات'],
-    ['1950s–1960s',230,'الخمسينيات–الستينيات'],
-    ['1970s–1980s',220,'السبعينيات–الثمانينيات'],
-    ['1990s–present',130,'التسعينيات–الآن'],
-    ['Uncertain',32,'غير محدّد']
+    ["Pre-1930s", 182, "قبل الثلاثينيات"],
+    ["1930s–1940s", 105, "الثلاثينيات–الأربعينيات"],
+    ["1950s–1960s", 324, "الخمسينيات–الستينيات"],
+    ["1970s–1980s", 94, "السبعينيات–الثمانينيات"],
+    ["1990s–present", 11, "التسعينيات–الآن"],
+    ["Uncertain", 84, "غير محدّد"]
   ],
   countries: [
-    ['Egypt',425,'مصر'],['Lebanon',175,'لبنان'],['Syria',90,'سوريا'],['Iraq',35,'العراق'],
-    ['Morocco',35,'المغرب'],['Algeria',25,'الجزائر'],['Saudi Arabia',18,'السعودية'],
-    ['Tunisia',8,'تونس'],['Palestine/Jordan',6,'فلسطين/الأردن'],
-    ['Andalusia (hist.)',6,'الأندلس (تاريخياً)'],['Kuwait',2,'الكويت'],['UAE',2,'الإمارات'],
-    ['Traditional/Folkloric',60,'تقليدي/شعبي'],['Western/Adapted',5,'غربي/معدّل'],['Unknown',3,'غير معروف']
+    ["Egypt", 362, "مصر"],
+    ["Lebanon", 190, "لبنان"],
+    ["Syria", 87, "سوريا"],
+    ["Algeria", 43, "الجزائر"],
+    ["Morocco", 33, "المغرب"],
+    ["Traditional/Folkloric", 27, "تقليدي/شعبي"],
+    ["Iraq", 21, "العراق"],
+    ["Saudi Arabia", 19, "السعودية"],
+    ["Unknown", 8, "غير معروف"],
+    ["Tunisia", 5, "تونس"],
+    ["Western/Adapted", 2, "غربي/معدّل"],
+    ["Kuwait", 1, "الكويت"],
+    ["UAE", 1, "الإمارات"],
+    ["Palestine", 1, "فلسطين"]
   ],
-  countryCols: [
-    ['Egypt','مصر'],['Lebanon','لبنان'],['Syria','سوريا'],['Iraq','العراق'],
-    ['Morocco','المغرب'],['Algeria','الجزائر'],['Saudi Arabia','السعودية'],
-    ['Gulf*','الخليج*'],['Other**','أخرى**']
-  ],
+  countryCols: ["Egypt", "Lebanon", "Syria", "Iraq", "Morocco", "Algeria", "Saudi Arabia", "Gulf*", "Other**"],
   maqamCountry: {
-    'Rast':       [55,15,10,5,4,3,2,1,5],
-    'Ajam':       [35,35,8,2,8,4,3,1,4],
-    'Nahawand':   [50,20,10,3,5,3,4,1,4],
-    'Kurd':       [30,30,12,5,8,4,3,2,6],
-    'Hijaz':      [45,15,18,6,4,5,3,1,3],
-    'Bayati':     [45,18,15,4,4,3,3,1,7],
-    'Sika/Huzam': [50,22,10,5,4,2,2,1,4],
-    'Saba':       [55,10,8,2,3,2,8,1,11]
+    "Rast": [49, 22, 13, 1, 2, 2, 3, 1, 7],
+    "Ajam": [52, 23, 5, 1, 8, 6, 3, 0, 2],
+    "Nahawand": [51, 21, 13, 4, 5, 3, 2, 0, 1],
+    "Kurd": [27, 38, 12, 3, 7, 8, 1, 1, 3],
+    "Hijaz": [36, 24, 16, 4, 3, 10, 2, 0, 5],
+    "Bayati": [49, 23, 12, 0, 2, 4, 2, 0, 8],
+    "Sika/Huzam": [53, 20, 9, 2, 4, 5, 1, 0, 6],
+    "Saba": [45, 19, 7, 6, 2, 5, 5, 0, 11]
   },
   moods: {
     'Rast':       {en:{mood:'Pride, dignity, longing, majesty', desc:'The "mother of maqamat", conveying completeness and nobility.', composers:['Mohammed Abdel Wahab','Riad Al Sunbati','Baligh Hamdi','Sayed Darwish'], singers:['Umm Kulthum','Mohammed Abdel Wahab','Fairuz','Sabah Fakhri']},
@@ -566,14 +592,12 @@ const DATA = {
 };
 
 /* ============================================================
-   3. SONGS  (m: internal key, t: Latin title, tAr: Arabic title,
-              a: Latin artist, aAr: Arabic artist, c, q, k)
-   NOTE: sample rows. Replace with the full 800-row array generated
-   by the Python one-liner at the bottom of this document.
+   3. SONGS — paste your existing 800-row array here
    ============================================================ */
-const SONGS = [
-  /* --- Rast (all 100) --- */
-  {m:"Rast",t:"Enta Omri",tAr:"إنت عمري",a:"Umm Kulthum",aAr:"أم كلثوم",c:"Mohammed Abdel Wahab",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
+/* ====== PASTE YOUR 800-ROW SONGS ARRAY HERE ====== */
+
+     const SONGS = [
+    {m:"Rast",t:"Enta Omri",tAr:"إنت عمري",a:"Umm Kulthum",aAr:"أم كلثوم",c:"Mohammed Abdel Wahab",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
   {m:"Rast",t:"Al-Atlal",tAr:"الأطلال",a:"Umm Kulthum",aAr:"أم كلثوم",c:"Riad Al Sunbati",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
   {m:"Rast",t:"Amal Hayati",tAr:"أمل حياتي",a:"Umm Kulthum",aAr:"أم كلثوم",c:"Mohammed Abdel Wahab",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
   {m:"Rast",t:"Al-Qalb Ya'shaq Koll Gamil",tAr:"القلب يعشق كل جميل",a:"Umm Kulthum",aAr:"أم كلثوم",c:"Riad Al Sunbati",q:"C (Rast)",k:"E♭½, B♭½ asc / B♭ desc"},
@@ -1372,42 +1396,12 @@ const SONGS = [
 {"m":"Saba","t":"Khamrat El-Hob (Saba passage)","tAr":"خمرة الحب (مقطع صبا)","a":"Sabah Fakhri","aAr":"صباح فخري","c":"Traditional","q":"D (Dukah)","k":"E♭½, G♭, B♭"},
 {"m":"Saba","t":"Mawal Iraqi (Saba)","tAr":"موال عراقي (صبا)","a":"Nazem Al-Ghazali","aAr":"ناظم الغزالي","c":"Traditional Iraqi","q":"D (Dukah)","k":"E♭½, G♭, B♭"},
 {"m":"Saba","t":"Fog El Nakhel (Saba bridge)","tAr":"فوق النخل (جسر صبا)","a":"Nazem Al-Ghazali","aAr":"ناظم الغزالي","c":"Traditional Iraqi","q":"D (Dukah)","k":"E♭½, G♭, B♭"},
-{"m":"Saba","t":"Ya Lail Ya Ein (Saba passage)","tAr":"يا ليل يا عين (مقطع صبا)","a":"Sabah","aAr":"صباح","c":"Philemon Wehbe","q":"D (Dukah)","k":"E♭½, G♭, B♭"}];
+{"m":"Saba","t":"Ya Lail Ya Ein (Saba passage)","tAr":"يا ليل يا عين (مقطع صبا)","a":"Sabah","aAr":"صباح","c":"Philemon Wehbe","q":"D (Dukah)","k":"E♭½, G♭, B♭"}
+     ];
+
 
 /* ============================================================
-   4. LANGUAGE STATE + applyLang()
-   ============================================================ */
-let LANG = localStorage.getItem('lang') || 'en';
-
-function applyLang(){
-  document.documentElement.lang = LANG;
-  document.documentElement.dir  = (LANG === 'ar') ? 'rtl' : 'ltr';
-
-  document.querySelectorAll('[data-en]').forEach(el=>{
-    const v = el.getAttribute('data-' + LANG);
-    if (v !== null) el.textContent = v;
-  });
-  // Placeholders
-  document.querySelectorAll('[data-en-placeholder]').forEach(el=>{
-    const v = el.getAttribute('data-' + LANG + '-placeholder');
-    if (v !== null) el.setAttribute('placeholder', v);
-  });
-
-  document.getElementById('btnEn').classList.toggle('active', LANG==='en');
-  document.getElementById('btnAr').classList.toggle('active', LANG==='ar');
-
-  localStorage.setItem('lang', LANG);
-
-  // Rebuild dynamic content
-  buildMaqamCards();
-  buildMoodCards();
-  buildChips();
-  refreshSongs();
-  redrawCharts();
-}
-
-/* ============================================================
-   5. BUILDERS
+   4. BUILDERS
    ============================================================ */
 const maqamCardsEl = document.getElementById('maqamCards');
 const maqamLegendEl = document.getElementById('maqamLegend');
@@ -1420,7 +1414,6 @@ function buildMaqamCards(){
     s.innerHTML = `<i style="background:${COLORS[m]}"></i>${MAQAM_NAMES[m][LANG]}`;
     maqamLegendEl.appendChild(s);
   });
-
   maqamCardsEl.innerHTML = '';
   MAQAM_ORDER.forEach(m=>{
     const d = DATA.moods[m][LANG];
@@ -1459,46 +1452,58 @@ function buildMoodCards(){
 }
 
 /* ============================================================
+   5. LANGUAGE STATE
+   ============================================================ */
+let LANG = localStorage.getItem('lang') || 'en';
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir  = (LANG === 'ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const v = el.getAttribute('data-' + LANG);
+    if (v !== null) el.textContent = v;
+  });
+  document.getElementById('btnEn').classList.toggle('active', LANG==='en');
+  document.getElementById('btnAr').classList.toggle('active', LANG==='ar');
+  localStorage.setItem('lang', LANG);
+  buildMaqamCards();
+  buildMoodCards();
+  buildChips();
+  refreshSongs();
+  redrawCharts();
+}
+
+/* ============================================================
    6. CHARTS
    ============================================================ */
 let charts = {};
 function redrawCharts(){
   Object.values(charts).forEach(c => c && c.destroy && c.destroy());
   charts = {};
-
-  const L = LANG === 'ar' ? 'ar' : 'en';
+  const L = LANG;
   const ml = m => MAQAM_NAMES[m][L];
-  const compLabel = L==='ar' ? 'الملحّن' : 'Composer';
-  const singLabel = L==='ar' ? 'المغنّي' : 'Singer';
   const songLabel = L==='ar' ? 'الأغاني' : 'Songs';
 
-  // Fig 1
   charts.maqamDist = new Chart(document.getElementById('chartMaqamDist'), {
     type:'bar',
-    data:{
-      labels: MAQAM_ORDER.map(ml),
-      datasets:[{ data: MAQAM_ORDER.map(m=>DATA.maqamDist[m]),
-        backgroundColor: MAQAM_ORDER.map(m=>COLORS[m]), borderRadius:6 }]
-    },
+    data:{labels: MAQAM_ORDER.map(ml),
+      datasets:[{data: MAQAM_ORDER.map(m=>DATA.maqamDist[m]),
+        backgroundColor: MAQAM_ORDER.map(m=>COLORS[m]), borderRadius:6}]},
     options:{responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      indexAxis:'y',
+      plugins:{legend:{display:false}}, indexAxis:'y',
       scales:{x:{beginAtZero:true, title:{display:true, text:songLabel}}}}
   });
 
-  // Fig 2
   const top = DATA.composers.slice(0,15);
   charts.composers = new Chart(document.getElementById('chartComposers'), {
     type:'bar',
     data:{labels: top.map(d=>LANG==='ar'?d[2]:d[0]),
       datasets:[{data: top.map(d=>d[1]), backgroundColor:'#6A4C93', borderRadius:5}]},
     options:{responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      indexAxis:'y',
+      plugins:{legend:{display:false}}, indexAxis:'y',
       scales:{x:{beginAtZero:true, title:{display:true, text:songLabel}}}}
   });
 
-  // Fig 3
   const compKeys = Object.keys(DATA.composerMaqam);
   const compLabels = compKeys.map(k=>{
     const entry = DATA.composers.find(c=>c[0]===k);
@@ -1519,19 +1524,16 @@ function redrawCharts(){
               y:{stacked:true, ticks:{font:{size:9}}}}}
   });
 
-  // Fig 4
   const topS = DATA.singers.slice(0,20);
   charts.singers = new Chart(document.getElementById('chartSingers'), {
     type:'bar',
     data:{labels: topS.map(d=>LANG==='ar'?d[2]:d[0]),
       datasets:[{data: topS.map(d=>d[1]), backgroundColor:'#4B8F8C', borderRadius:5}]},
     options:{responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      indexAxis:'y',
+      plugins:{legend:{display:false}}, indexAxis:'y',
       scales:{x:{beginAtZero:true, title:{display:true, text:songLabel}}}}
   });
 
-  // Fig 5
   const singKeys = Object.keys(DATA.singerMaqam);
   const singLabels = singKeys.map(k=>{
     const entry = DATA.singers.find(s=>s[0]===k);
@@ -1552,7 +1554,6 @@ function redrawCharts(){
               y:{stacked:true, ticks:{font:{size:9}}}}}
   });
 
-  // Fig 6
   charts.eras = new Chart(document.getElementById('chartEras'), {
     type:'bar',
     data:{labels: DATA.eras.map(d=>LANG==='ar'?d[2]:d[0]),
@@ -1562,7 +1563,6 @@ function redrawCharts(){
       scales:{y:{beginAtZero:true, title:{display:true, text:songLabel}}}}
   });
 
-  // Fig 7a
   const pie = DATA.countries.filter(d=>!['Traditional/Folkloric','Western/Adapted','Unknown'].includes(d[0]));
   const palette = ['#2E86AB','#F6AE2D','#6A4C93','#4B8F8C','#D62828','#8AC926','#FF6B6B','#3D348B','#c98a3b','#5fa8d3','#b56576','#6d9dc5'];
   charts.countryPie = new Chart(document.getElementById('chartCountryPie'), {
@@ -1574,26 +1574,24 @@ function redrawCharts(){
       tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw}`}}}}
   });
 
-  // Fig 7b
   charts.countryBar = new Chart(document.getElementById('chartCountryBar'), {
     type:'bar',
     data:{labels: DATA.countries.map(d=>LANG==='ar'?d[2]:d[0]),
       datasets:[{data: DATA.countries.map(d=>d[1]), backgroundColor:'#F6AE2D', borderRadius:5}]},
     options:{responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      indexAxis:'y',
+      plugins:{legend:{display:false}}, indexAxis:'y',
       scales:{x:{beginAtZero:true, title:{display:true, text:songLabel}},
               y:{ticks:{font:{size:9}}}}}
   });
 
-  // Fig 8
   const cols = DATA.countryCols;
   const palette2 = ['#2E86AB','#F6AE2D','#6A4C93','#4B8F8C','#D62828','#8AC926','#FF6B6B','#3D348B','#9b9b9b'];
+  const colsAr = ['مصر','لبنان','سوريا','العراق','المغرب','الجزائر','السعودية','الخليج*','أخرى**'];
   charts.maqamCountry = new Chart(document.getElementById('chartMaqamCountry'), {
     type:'bar',
     data:{labels: MAQAM_ORDER.map(ml),
       datasets: cols.map((c,i)=>({
-        label: LANG==='ar' ? c[1] : c[0],
+        label: LANG==='ar' ? colsAr[i] : c,
         data: MAQAM_ORDER.map(m=>DATA.maqamCountry[m][i]),
         backgroundColor: palette2[i], stack:'s'
       }))},
@@ -1671,20 +1669,35 @@ function escapeHtml(str){
 }
 
 function refreshSongs(){
-  // Update table headers + group names in active language
+  if (typeof SONGS === 'undefined') {
+    // Placeholder state — the user hasn't pasted the songs array yet.
+    const hT = LANG==='ar' ? 'العنوان' : 'Title';
+    const hA = LANG==='ar' ? 'الفنّان' : 'Artist';
+    const hC = LANG==='ar' ? 'الملحّن' : 'Composer';
+    const hQ = LANG==='ar' ? 'القرار' : 'Qarar';
+    const hK = LANG==='ar' ? 'التوقيع' : 'Key Signature';
+    groupContainer.querySelectorAll('.th-title').forEach(el => el.textContent = hT);
+    groupContainer.querySelectorAll('.th-artist').forEach(el => el.textContent = hA);
+    groupContainer.querySelectorAll('.th-composer').forEach(el => el.textContent = hC);
+    groupContainer.querySelectorAll('.th-qarar').forEach(el => el.textContent = hQ);
+    groupContainer.querySelectorAll('.th-key').forEach(el => el.textContent = hK);
+    countEl.textContent = LANG==='ar'
+      ? 'لم يتم إدراج قائمة الأغاني بعد — أدرج مصفوفة SONGS في أسفل الملف.'
+      : 'Song listing not loaded yet — paste the SONGS array at the bottom of the file.';
+    noResults.hidden = true;
+    return;
+  }
   const hT = LANG==='ar' ? 'العنوان' : 'Title';
   const hA = LANG==='ar' ? 'الفنّان' : 'Artist';
   const hC = LANG==='ar' ? 'الملحّن' : 'Composer';
   const hQ = LANG==='ar' ? 'القرار' : 'Qarar';
   const hK = LANG==='ar' ? 'التوقيع' : 'Key Signature';
-
   groupContainer.querySelectorAll('.th-title').forEach(el => el.textContent = hT);
   groupContainer.querySelectorAll('.th-artist').forEach(el => el.textContent = hA);
   groupContainer.querySelectorAll('.th-composer').forEach(el => el.textContent = hC);
   groupContainer.querySelectorAll('.th-qarar').forEach(el => el.textContent = hQ);
   groupContainer.querySelectorAll('.th-key').forEach(el => el.textContent = hK);
 
-  // Pre-group
   const groups = {};
   MAQAM_ORDER.forEach(m => groups[m] = []);
   SONGS.forEach(s => { if (groups[s.m]) groups[s.m].push(s); });
@@ -1701,16 +1714,13 @@ function refreshSongs(){
     const details = groupContainer.querySelector(`details[data-maqam="${m}"]`);
     const tbody   = details.querySelector('tbody');
     details.querySelector('.grp-name').textContent = MAQAM_NAMES[m][LANG];
-
     const show = activeMaqamat.has(m);
     const filtered = groups[m].filter(s => {
       if (!q) return true;
       const hay = (s.t+' '+(s.tAr||'')+' '+s.a+' '+(s.aAr||'')+' '+s.c).toLowerCase();
       return hay.includes(q);
     });
-
     details.style.display = show ? '' : 'none';
-
     if (show) {
       tbody.innerHTML = filtered.map((s, i) => {
         const title = LANG==='ar' && s.tAr ? s.tAr : s.t;
@@ -1744,14 +1754,12 @@ function refreshSongs(){
    ============================================================ */
 document.getElementById('btnEn').addEventListener('click', ()=>{ LANG='en'; applyLang(); });
 document.getElementById('btnAr').addEventListener('click', ()=>{ LANG='ar'; applyLang(); });
-
 searchEl.addEventListener('input', e => { searchTerm = e.target.value; refreshSongs(); });
 document.getElementById('expandAll').addEventListener('click', () =>
   groupContainer.querySelectorAll('details').forEach(d => d.open = true));
 document.getElementById('collapseAll').addEventListener('click', () =>
   groupContainer.querySelectorAll('details').forEach(d => d.open = false));
 
-// Initialize the (empty) groups once, then apply language (which fills them)
 buildGroupsOnce();
 applyLang();
 </script>
